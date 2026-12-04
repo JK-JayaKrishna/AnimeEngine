@@ -4,6 +4,19 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-001 documentation synchronisation correction (Git wording in README / PROJECT_MASTER)
+
+- **Approval:** Owner-approved brief "PH0-001 – Documentation Synchronization Correction" (Git wording). Allowed files: `README.md`, `docs/PROJECT_MASTER.md`, and `docs/CURRENT_TASK.md` only if inconsistent.
+- **Work done:**
+  - `README.md` (Current status table, "Version control" row): removed "(excluded from PH0-001)". It now states that Git installation and repository initialisation are outside the approved project scope (D-011), with a link to `docs/DECISIONS.md`.
+  - `docs/PROJECT_MASTER.md` §12: removed "(version-control setup is **Pending**, P-008)". The blueprint point "Keep checkpoints before major changes" was kept and is now followed by the approved D-011 restriction and a link to OI-003.
+  - `docs/CURRENT_TASK.md`: inspected and **not modified**. Line 25 ("No Git installation or initialisation (D-011)") is a task restriction and already consistent with D-011.
+- **Validation (read-only):** SHA-256 of all project files compared before and after; only `README.md` and `docs/PROJECT_MASTER.md` changed (13 files before and after). Decision-ID, OI-ID and internal-link checks all passed. The remaining P-008 mentions are the retirement record in DECISIONS.md and OI-003 (both correct), plus history entries in this log and CHANGELOG.md.
+- **Logging:** this entry and the matching CHANGELOG entry were added afterwards in a separately approved log-only update.
+- **Status:** Awaiting owner review. PH0-001 is not accepted.
+
+---
+
 ## 2026-12-04 – PH0-001 documentation synchronisation correction
 
 - **Approval:** Owner-approved brief "PH0-001 – Documentation Synchronization Correction". Allowed files: DECISIONS.md, OPEN_ISSUES.md, WORK_LOG.md, CHANGELOG.md.
@@ -12,6 +25,7 @@ Dated record of work sessions. Newest entry first.
   - `OPEN_ISSUES.md`: OI-001 updated with the current CLAUDE.md size and SHA-256. OI-003 now points to D-011 instead of P-008 and is set to Monitoring.
   - `WORK_LOG.md`, `CHANGELOG.md`: recorded the CLAUDE.md corrections and this synchronisation.
 - **Known leftover (outside allowed files):** `docs/PROJECT_MASTER.md` §12 still says "version-control setup is **Pending**, P-008". `README.md` and `docs/CURRENT_TASK.md` still describe the Git exclusion as PH0-001 only. These need a separately approved edit.
+  - **Correction (added 2026-12-05):** this leftover has since been resolved by the follow-up correction logged above (2026-12-05 entry). `README.md` and `docs/PROJECT_MASTER.md` §12 were corrected to reflect D-011. On inspection, `docs/CURRENT_TASK.md` already referenced D-011 correctly, so it was not changed. The statement above about CURRENT_TASK.md was inaccurate.
 - **Status:** Awaiting owner review.
 
 ---

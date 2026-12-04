@@ -4,6 +4,17 @@ Record of created and changed project files. Newest first. There is no software 
 
 ---
 
+## [Unreleased] – 2026-12-05 – PH0-001 Git wording synchronisation
+
+### Changed
+- `README.md`: "Version control" status row now states that Git installation and repository initialisation are outside the approved project scope (D-011), replacing "(excluded from PH0-001)". Added a link to `docs/DECISIONS.md`.
+- `docs/PROJECT_MASTER.md` §12: replaced the outdated "version-control setup is **Pending**, P-008" with the approved D-011 restriction and a link to OI-003. The blueprint point "Keep checkpoints before major changes" is kept.
+
+### Unchanged
+- `docs/CURRENT_TASK.md`: inspected; already consistent with D-011.
+
+---
+
 ## [Unreleased] – 2026-12-04 – PH0-001 documentation synchronisation
 
 ### Changed

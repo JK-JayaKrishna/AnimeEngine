@@ -185,7 +185,7 @@ CLAUDE.md §6 adds the A–J report structure (task summary, files inspected, fi
 - Every phase has scope, deliverables, acceptance criteria and explicit approval status.
 - New features go into a backlog; they do not enter current work automatically.
 - Architecture changes require impact analysis and owner approval.
-- Keep checkpoints before major changes (version-control setup is **Pending**, P-008).
+- Keep checkpoints before major changes. Git installation and repository initialisation are outside the approved project scope (**Approved**, D-011); do not install or configure Git unless the owner changes this decision. The resulting lack of version control is tracked as [OPEN_ISSUES.md](OPEN_ISSUES.md) OI-003.
 - Store sample inputs and expected outputs in a controlled test-assets folder (location not yet defined).
 - Pin tool versions and document setup commands.
 - Never delete or overwrite user assets without explicit approval.
