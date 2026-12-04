@@ -4,6 +4,47 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-003 – PH0-002 Documentation Synchronization
+
+- **Approval:** PH0-003 approved by the owner as written (2026-12-05). Documentation-only. Allowed files: CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, OPEN_ISSUES.md, CHANGELOG.md. DECISIONS.md only for a factual status correction.
+- **Work done:**
+  - `CURRENT_TASK.md`: PH0-003 set as the current task. Added a task history table recording PH0-001 and PH0-002 as Owner Accepted. The previous PH0-001 task card is kept in a "Previous task record" section.
+  - `WORK_LOG.md`: this entry, plus the PH0-002 and PH0-001-acceptance entries below.
+  - `TEST_REPORT.md`: added the PH0-002 audit evidence and limitations, and the PH0-003 documentation checks.
+  - `OPEN_ISSUES.md`: OI-002, OI-007, OI-008 and OI-009 updated with PH0-002 findings (appended, original text kept). New issues OI-014 (Blender official requirements unverified), OI-015 (two-GPU configuration), OI-016 (project on HDD) and OI-017 (Cycles GPU rendering and NVIDIA hardware encoding untested). No issue was closed.
+  - `CHANGELOG.md`: recorded this synchronisation.
+  - `DECISIONS.md`: **not changed.** No factual status correction was needed. P-007 (Python version) remains **Pending**, and Python 3.13 remains a proposal only.
+- **Not done (out of scope):** no code, installs, compatibility tests, renders, benchmarks, Python selection, architecture change or Git/GitHub action.
+- **Known stale text in files outside PH0-003's allowed list:** `README.md` "Current task" row still names PH0-001. `docs/ROADMAP.md` Phase 0 status and "Supporting task" line still name PH0-001. `docs/ARCHITECTURE.md` candidate-stack row for Python mentions only the system Python 3.15.2, not Blender's bundled 3.13.13. These need a separately approved edit.
+- **Status:** Awaiting independent review and owner acceptance.
+
+---
+
+## 2026-12-05 – PH0-002 – Environment & Compatibility Audit (Owner Accepted)
+
+- **Approval:** PH0-002 owner-approved as a read-only environment audit.
+- **Work done (2026-12-05, 00:35–00:50 IST):** re-verified hardware and OS. Inspected the system Python and Blender's bundled Python. Ran Blender in background mode (`--factory-startup`, nothing saved) to check the Python API, render-engine selection and Cycles device detection. Checked for FFmpeg, COLMAP, OpenCV, MediaPipe and pycolmap locally. Read package metadata from PyPI and COLMAP's GitHub releases. Read the official MediaPipe, COLMAP and PEP 790 pages. Full evidence: [TEST_REPORT.md](TEST_REPORT.md) (PH0-002 section).
+- **Key findings:**
+  - **Verified locally:** Windows 11 Home SL 26H2 (build 26300.9974); Ryzen 7 4800H (8C/16T); 16 GB RAM (15.37 GB usable); GTX 1650 Ti 4,096 MiB, driver 621.47, compute capability 7.5; AMD built-in GPU drives the display; project drive D: is on an HDD.
+  - **Verified locally:** Blender 5.3.0 bundles **Python 3.13.13** (with numpy 2.3.4). System Python is **3.15.2** (pip only). Cycles **detects** the GTX 1650 Ti via CUDA and OptiX. **Successful GPU rendering was not tested.**
+  - **Verified locally:** FFmpeg 9.1 (essentials build) installed with NVIDIA encoders compiled in. **Hardware encoding was not tested.** COLMAP, OpenCV, MediaPipe and pycolmap are not installed.
+  - **Official sources:** OpenCV-Python and MediaPipe list Python 3.13 as supported, but not 3.15. pycolmap has no 3.15 wheel. **Runtime compatibility was not tested for any package.**
+  - **Unresolved:** COLMAP licence status. GitHub's `NOASSERTION` is not proof of no licence.
+  - **Unverified:** Blender official system and GPU requirements (pages returned HTTP 403; a retry was blocked by the permission system and not attempted again).
+- **Report revision:** the first report was revised on review feedback. Changes: OpenCV source and version wording; separate labels for (a) officially listed / (b) wheel available / (c) runtime not tested; Blender detection kept separate from rendering; COLMAP licence kept unresolved; performance statements labelled as estimates; source URLs and dates added.
+- **Proposals (not decisions):** evaluate Python 3.13 first for P-007; run separately approved package runtime and Blender GPU-render checks; decide SSD vs HDD for heavy outputs; record the findings in the docs (done in PH0-003).
+- **System/project changes:** none. Project file hashes were identical before and after; no installs, PATH changes or Blender preference writes.
+- **Status:** **Owner Accepted** (recorded 2026-12-05).
+
+---
+
+## 2026-12-05 – PH0-001 owner acceptance recorded
+
+- The owner explicitly accepted **PH0-001** in the ChatGPT conversation and instructed that this acceptance be recorded (PH0-003 authorisation, 2026-12-05). The exact acceptance date was not stated.
+- Earlier PH0-001 entries below say "Awaiting owner review". They are kept unchanged as historical records; this entry supersedes their status.
+
+---
+
 ## 2026-12-05 – PH0-001 documentation synchronisation correction (Git wording in README / PROJECT_MASTER)
 
 - **Approval:** Owner-approved brief "PH0-001 – Documentation Synchronization Correction" (Git wording). Allowed files: `README.md`, `docs/PROJECT_MASTER.md`, and `docs/CURRENT_TASK.md` only if inconsistent.

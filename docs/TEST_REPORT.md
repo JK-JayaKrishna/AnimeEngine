@@ -62,3 +62,109 @@ The validation scripts were temporary, read-only Python scripts (standard librar
 **Not checked:** external URLs (no network checks in scope); Markdown rendering in a viewer; owner review of meaning (requires owner).
 
 **Summary:** 15 of 17 automated checks passed. The 2 failures were reviewed by hand: one false positive and one difference in heading wording only. No software tests apply to this task.
+
+---
+
+### PH0-002 – Environment & compatibility audit evidence (2026-12-05) – Owner Accepted
+
+**Type:** read-only environment inspection and documentation research. **No software tests, package installs, runtime compatibility tests, GPU renders or benchmarks were run.** Inspection time: 2026-12-05 00:35–00:50 IST (UTC+05:30).
+
+**Labels:**
+- **Verified locally** = a command was run on this PC and the output is quoted.
+- **Official source** = read from an official page or package index on 2026-12-05.
+- **Estimate** = not measured.
+- For packages: **(a)** officially listed as supported; **(b)** compatible wheel/tag appears available; **(c)** runtime compatibility not tested. A downloadable wheel does not prove successful installation or execution.
+
+#### E1 – Hardware and OS (verified locally)
+
+| Item | Command | Actual output / extracted values |
+|---|---|---|
+| OS | `Get-CimInstance Win32_OperatingSystem`; registry `CurrentVersion` | `Microsoft Windows 11 Home Single Language \| Version 10.0.26300 \| Build 26300 \| 64-bit`; `DisplayVersion=26H2 UBR=9974` |
+| CPU | `Get-CimInstance Win32_Processor` | `AMD Ryzen 7 4800H with Radeon Graphics \| Cores 8 \| Threads 16 \| MaxClock 2900 MHz` |
+| RAM | `Get-CimInstance Win32_PhysicalMemory`, `Win32_OperatingSystem` | 2 × 8 GB @ 3200 MHz (`M471A1K43DB1-CWE`, `CB8GS3200.C8TT`); installed 16.0 GB; usable 15.37 GB; free at inspection 6.80 GB |
+| Page file | `Get-CimInstance Win32_PageFileUsage` | `C:\pagefile.sys: allocated 1664 MB` |
+| GPUs | `Get-CimInstance Win32_VideoController`; `nvidia-smi --query-gpu=…` | `NVIDIA GeForce GTX 1650 Ti, 4096 MiB, 0 MiB, 621.47, 7.5, 3` (name, VRAM, used, driver, compute capability, PCIe gen); `CUDA UMD Version: 13.5`; AMD Radeon(TM) Graphics drives the 1920x1080 display |
+| CUDA toolkit | `Get-Command nvcc`; `$env:CUDA_PATH` | Not found / empty (driver only) |
+| Disks | `Get-CimInstance Win32_LogicalDisk`; `Get-PhysicalDisk`; `Get-Partition` | C: (Samsung SSD) 139.0 GB free; **D: (project) on TOSHIBA MQ04ABF100 HDD**, 188.6 GB free; E:/F:/G: also on the HDD |
+
+#### E2 – Python and Blender (verified locally)
+
+| Item | Command | Actual output / extracted values |
+|---|---|---|
+| System Python | `py -0p`; `python -I -c "sys.version…"`; `python -I -m pip list` | `-V:3.15 * C:\Python315\python.exe`; `3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026…)`; `Py_GIL_DISABLED: 0`; packages: `pip 26.2.2` only |
+| Blender version | `blender.exe --version` | `Blender 5.3.0`, `build date: 2026-11-10`, `build hash: 02f0899d78e3`, `build branch: blender-v5.3-release` |
+| Blender path | Folder listing | `C:\Program Files\Blender Foundation\Blender 5.3\blender.exe` (not on PATH) |
+| Bundled Python | `"…\5.3\python\bin\python.exe" -I -c "sys.version"`; listing of its packages folder | `3.13.13 (main, Sep 28 2026…)`; `python313.dll`; `numpy-2.3.4` (no OpenCV/MediaPipe) |
+| Python API | `blender --background --factory-startup --python-expr …` | `BPY_OK 5.3.0`, `PYTHON 3.13.13`, `NUMPY 2.3.4` |
+| Render engines | `blender --background --factory-startup --python engines.py` (scratch script, outside the project) | `SET_OK BLENDER_EEVEE`, `SET_OK BLENDER_WORKBENCH`, `SET_OK CYCLES`: **selection only, no render** |
+| Cycles devices | Same `--python-expr` run | `CUDA [('NVIDIA GeForce GTX 1650 Ti', 'CUDA')]`, `OPTIX [('NVIDIA GeForce GTX 1650 Ti', 'OPTIX')]`: **detection only** |
+| GPU backend / warnings | Same run | `GPU_BACKEND VULKAN` (factory default setting); `WARNING HIPEW initialization failed: Error opening HIP dynamic library` |
+
+Evidence-handling note: one `--python-expr` run printed an engine list that had been hard-coded in the script, not read from Blender. That output was discarded and replaced by the `engines.py` result above.
+
+#### E3 – Local tool presence (verified locally)
+
+| Tool | Command | Result |
+|---|---|---|
+| FFmpeg | `ffmpeg -version`, `-encoders`, `-hwaccels` | `ffmpeg version 9.1-essentials_build-www.gyan.dev` (via Chocolatey). Config includes `--enable-gpl --enable-nvenc`. Encoders listed: libx264, libx265, libvpx-vp9, prores, ffv1, png, h264_nvenc, hevc_nvenc, av1_nvenc. Hardware acceleration methods: cuda, dxva2, qsv, d3d11va, d3d12va, amf, vaapi. |
+| COLMAP | `Get-Command colmap`; folder search | Not found |
+| cv2 / mediapipe / pycolmap / numpy | `importlib.util.find_spec` in both Pythons | System 3.15: all `NOT FOUND`. Blender 3.13: numpy `FOUND`, others `NOT FOUND`. |
+
+#### E4 – Package compatibility (official sources, checked 2026-12-05)
+
+| Package | Source URL | Python 3.15 | Python 3.13 (Blender's) |
+|---|---|---|---|
+| opencv-python 5.1.0.95 (2026-11-17) | https://pypi.org/project/opencv-python/ | (a) **Not listed** (classifiers 3.6–3.14; the `cp37-abi3` wheel needs ≥3.7, so the effective supported range is 3.7–3.14). (b) Yes, `cp37-abi3-win_amd64`. (c) Not tested. | (a) Listed. (b) Yes. (c) Not tested. |
+| mediapipe 1.3.0 (2026-12-03) | https://pypi.org/project/mediapipe/; https://developers.google.com/edge/mediapipe/solutions/setup_python ("Python: version 3.9 or later (3.9--3.14)"; Windows x86_64 listed) | (a) **Not listed.** (b) Yes, `py3-none-win_amd64` (no Python limit in the tag). (c) Not tested. | (a) Listed. (b) Yes. (c) Not tested. |
+| pycolmap 4.2.1 | https://pypi.org/project/pycolmap/ | (a) No statement found. (b) **No** (Windows wheels cp310–cp314 only). (c) Not tested. | (a) No statement found. (b) Yes, `cp313`. (c) Not tested. |
+| numpy 2.5.5 | https://pypi.org/project/numpy/ | (a) Listed. (b) Yes, `cp315`. (c) Not tested. | (a) Listed. (b) Yes. (c) Not tested. |
+| COLMAP 4.2.1 (2026-09-29) | https://github.com/colmap/colmap/releases; https://colmap.github.io/install.html | Standalone program: `colmap-x64-windows-cuda.zip` (395 MB), `colmap-x64-windows-nocuda.zip` (122 MB). The install page gives no GPU-memory or minimum compute-capability requirement. **Licence: unresolved.** GitHub's licence API returned `NOASSERTION`, which is not proof of no licence. No licence file was read. | — |
+| Python 3.15 schedule | https://peps.python.org/pep-0790/ | 3.15.2 released 2026-10-26; 3.15.3 expected 2026-12-08 | — |
+| Blender requirements / GPU rendering | https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html; https://www.blender.org/download/requirements/; https://docs.blender.org/manual/en/latest/getting_started/about/requirements.html; https://developer.blender.org/docs/release_notes/5.3/python_api/ | **Unverified.** All returned HTTP 403. A direct retry was blocked by the permission system and not attempted again. | — |
+
+#### E5 – Not tested (limitations)
+
+- Cycles GPU rendering (CUDA or OptiX): **not tested**.
+- NVIDIA hardware video encoding in FFmpeg: **not tested**.
+- Runtime installation or execution of OpenCV, MediaPipe, pycolmap or COLMAP on any Python: **not tested**.
+- Which GPU Blender's viewport uses on this two-GPU laptop: **unknown**.
+- Performance (render time, memory, disk speed): **not measured**. All performance statements in the audit are estimates.
+
+#### E6 – No-change confirmation (PH0-002)
+
+| Check | Command | Result |
+|---|---|---|
+| Project files unchanged | `Get-FileHash` before vs after, `Compare-Object` | `Project files changed: 0 (files before/after: 13/13)` |
+| Blender preferences not written | Listing of `%APPDATA%\Blender Foundation\Blender\5.3` for files written in the last 2 hours | None |
+| Python / PATH unchanged | `pip list`; `$env:Path -match 'Blender'` | pip only; `PATH contains blender: False` |
+
+---
+
+### PH0-003 – Documentation consistency checks (2026-12-05)
+
+**Type:** documentation checks only. No software tests. The checks used a temporary read-only script (`validate_ph0003.py`, Python standard library) kept in Claude Code's session scratch folder, outside the project.
+
+Command: `python -I validate_ph0003.py "D:\Anime App"`
+
+| # | Check | Executed | Result | Output / notes |
+|---|---|---|---|---|
+| C1 | Internal links and anchors resolve | Yes | **PASS** | 45 links, 0 broken |
+| C2 | D-001…D-014 intact | Yes | **PASS** | |
+| C3 | Pending P-IDs intact; P-007 still Pending | Yes | **PASS** | |
+| C4 | Every D-/P- reference defined | Yes | **PASS** | |
+| C5 | OI IDs unique, OI-001…OI-017 | Yes | **PASS** | 16 open/monitoring, 1 closed |
+| C6 | Only OI-001 closed (no PH0-002 issue marked resolved) | Yes | **PASS** | |
+| C7 | OI-002, 007, 008, 009, 014, 015, 016, 017 all Open | Yes | **PASS** | |
+| C8 | Every OI- reference defined | Yes | **PASS** | |
+| C9 | CURRENT_TASK names PH0-003 as current task | Yes | **PASS** | |
+| C10 | CURRENT_TASK records PH0-001 and PH0-002 as Owner Accepted | Yes | **PASS** | |
+| C11 | PH0-003 not marked accepted/complete | Yes | **FAIL → reviewed, false positive** | Both hits (CHANGELOG.md line 10, WORK_LOG.md line 11) say *PH0-001 and PH0-002* are Owner Accepted on the same line that mentions PH0-003. PH0-003 itself is recorded as awaiting review. |
+| C12 | Python 3.13 never recorded as selected/approved | Yes | **PASS** | |
+| C13 | No claim that GPU rendering, runtime compatibility or hardware encoding was tested | Yes | **PASS** | |
+| C14 | Blender requirements recorded as unverified (HTTP 403) | Yes | **PASS** | |
+| C15 | COLMAP licence unresolved; NOASSERTION not treated as no licence | Yes | **PASS** | |
+| C16 | Only allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = CHANGELOG.md, CURRENT_TASK.md, OPEN_ISSUES.md, TEST_REPORT.md, WORK_LOG.md; 13 files before and after. DECISIONS.md unchanged. |
+
+**Summary:** 15 of 16 checks passed. The one failure was reviewed by hand and is a false positive.
+
+**Re-run after adding this section:** C1 still PASS (45 links). C12 now also reports `TEST_REPORT.md:162`. That line is the C12 row of this table, whose description contains the words it searches for, so it is a false positive caused by recording the check. C11 is unchanged (same false positive). File-change result (C16) is unchanged: the same 5 files changed, 13 files in total.

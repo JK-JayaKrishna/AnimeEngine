@@ -4,6 +4,20 @@ Record of created and changed project files. Newest first. There is no software 
 
 ---
 
+## [Unreleased] – 2026-12-05 – PH0-003 PH0-002 documentation synchronisation
+
+### Changed
+- `docs/CURRENT_TASK.md`: current task is now PH0-003. Added a task history recording PH0-001 and PH0-002 as **Owner Accepted**. The PH0-001 task card is kept under "Previous task record".
+- `docs/WORK_LOG.md`: added entries for PH0-003, for PH0-002 (audit findings, report revision, owner acceptance) and for PH0-001 owner acceptance.
+- `docs/TEST_REPORT.md`: added the PH0-002 audit evidence (E1–E6: hardware, Python/Blender, local tools, package compatibility with source URLs, untested items, no-change confirmation) and the PH0-003 documentation checks.
+- `docs/OPEN_ISSUES.md`: appended PH0-002 updates to OI-002, OI-007, OI-008 and OI-009. Added OI-014 (Blender requirements unverified), OI-015 (two-GPU configuration), OI-016 (HDD project storage) and OI-017 (GPU rendering and hardware encoding untested). No issue closed.
+- `docs/CHANGELOG.md`: this entry.
+
+### Unchanged
+- `docs/DECISIONS.md`: no factual status correction needed. P-007 remains Pending; no technology decision was made.
+
+---
+
 ## [Unreleased] – 2026-12-05 – PH0-001 Git wording synchronisation
 
 ### Changed
