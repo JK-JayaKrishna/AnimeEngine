@@ -1,0 +1,48 @@
+# CHANGELOG
+
+Record of created and changed project files. Newest first. There is no software release yet.
+
+---
+
+## [Unreleased] – 2026-12-04 – PH0-001 documentation synchronisation
+
+### Changed
+- `docs/DECISIONS.md`: D-011 now states Git installation and repository initialisation are outside the approved project scope. P-008 was removed from pending decisions and recorded as retired (IDs not renumbered). Added the rule that IDs are never renumbered or reused.
+- `docs/OPEN_ISSUES.md`: OI-001 updated with current CLAUDE.md size (6,836 bytes) and SHA-256. OI-003 now references D-011 and is set to Monitoring.
+- `docs/WORK_LOG.md`, `docs/CHANGELOG.md`: recorded the CLAUDE.md corrections and this synchronisation.
+
+---
+
+## [Unreleased] – 2026-12-04 – PH0-001 CLAUDE.md corrections
+
+### Changed
+- `CLAUDE.md` (owner-approved): added the §4 Git restriction; §5 rule for individually approved Phase 0 experiments; §7 `docs/` location and the "approved decisions only, Proposed/Pending clearly labelled" rule for ROADMAP.md and DECISIONS.md; §9 replaced with the "Before starting any task" checklist. New size 6,836 bytes, SHA-256 `F3F82B96F062F011F4C9068E9DF30FD49D69DA0E46B6F1716E909A04B68163FC`.
+
+---
+
+## [Unreleased] – 2026-12-04 – CLAUDE.md restored
+
+### Changed
+- `CLAUDE.md`: restored from empty (0 bytes) to its original working-rules text (6,272 bytes), with owner approval. Closes OI-001.
+- `docs/OPEN_ISSUES.md`, `docs/WORK_LOG.md`, `docs/CHANGELOG.md`: recorded the restoration.
+
+---
+
+## [Unreleased] – 2026-12-04 – PH0-001 documentation foundation
+
+### Added
+- `README.md` – project overview, current status, status labels, documentation index, Telugu summary.
+- `docs/PROJECT_MASTER.md` – vision, goals, non-goals, boundaries, hardware, core technical truths, workflow, inputs/outputs, roles, governance, first end-to-end proof.
+- `docs/ROADMAP.md` – Phases 0–10, Phase 0 deliverables D0.1–D0.7, experiments A–F, quality gates 0–7, backlog.
+- `docs/ARCHITECTURE.md` – proposed layers, data flow, character asset structure, Pipelines A/B, shared services, modelling/rigging/animation/camera/effects, candidate tools (not selected), selection rules, hardware-aware design.
+- `docs/DECISIONS.md` – approved decisions D-001 to D-014, pending decisions P-001 to P-010, blueprint checklist status.
+- `docs/CURRENT_TASK.md` – PH0-001 definition and status.
+- `docs/WORK_LOG.md` – initial inspection and PH0-001 entries.
+- `docs/TEST_REPORT.md` – test strategy (from blueprint) and PH0-001 documentation validation results.
+- `docs/OPEN_ISSUES.md` – open issues OI-001 to OI-013 and risks R-01 to R-10.
+- `docs/CHANGELOG.md` – this file.
+- `docs/requirements/README.md` – placeholder index for requirement specifications (none approved yet).
+
+### Unchanged (by design)
+- `Anime_Animation_Development_System_Blueprint_v1.docx` – preserved in the project root (D-012).
+- `CLAUDE.md` – not modified by this task (see OI-001: the file was already empty when the task started).
