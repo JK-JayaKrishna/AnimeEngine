@@ -168,3 +168,61 @@ Command: `python -I validate_ph0003.py "D:\Anime App"`
 **Summary:** 15 of 16 checks passed. The one failure was reviewed by hand and is a false positive.
 
 **Re-run after adding this section:** C1 still PASS (45 links). C12 now also reports `TEST_REPORT.md:162`. That line is the C12 row of this table, whose description contains the words it searches for, so it is a false positive caused by recording the check. C11 is unchanged (same false positive). File-change result (C16) is unchanged: the same 5 files changed, 13 files in total.
+
+---
+
+### PH0-004 – Documentation consistency checks (2026-12-05) – Owner Accepted
+
+**Type:** documentation checks only. No software tests.
+
+**Evidence source:** the results below were **executed and reported by Claude Code (the implementer)**. They were not independently re-executed for this record. Independent review was done outside this document (ChatGPT review and owner acceptance). Its own check results are not recorded here.
+
+Command: `python -I validate_ph0004.py "D:\Anime App"` (temporary read-only script in Claude Code's session scratch folder, outside the project).
+
+| # | Check | Result (implementer-reported) |
+|---|---|---|
+| V1 | Internal links and anchors resolve, including README → `ROADMAP.md#phase-0-task-history` | PASS: 48 links, 0 broken |
+| V2 | README current task is PH0-004, not PH0-001 | PASS |
+| V3 | No stale "PH0-001 as current/supporting task" text in README, ROADMAP, ARCHITECTURE | PASS |
+| V4 | ROADMAP Phase 0 In progress, current task PH0-004 | PASS |
+| V5 | Gate 0 Not passed | PASS |
+| V6 | ROADMAP task history: PH0-001 to PH0-003 Owner Accepted, PH0-004 current | PASS |
+| V7 | ARCHITECTURE lists system Python 3.15.2 and its path | PASS |
+| V8 | ARCHITECTURE lists Blender's bundled Python 3.13.13, its path and Blender 5.3.0 | PASS |
+| V9 | Versions and paths match PH0-002 evidence in TEST_REPORT | PASS |
+| V10 | ARCHITECTURE states 3.13 is a candidate only, not approved | PASS |
+| V11 | ARCHITECTURE keeps D-009 and P-007 Pending | PASS |
+| V12 | No runtime-tested claim in ARCHITECTURE | PASS |
+| V13 | DECISIONS: P-007 Pending, D-009 wording unchanged | PASS |
+| — | `Get-FileHash` before vs after | Changed: README.md, docs/ARCHITECTURE.md, docs/ROADMAP.md; DECISIONS.md hash unchanged; 13 files before and after |
+
+**Review correction re-run** (after removing the README status-row link to CURRENT_TASK.md): same script, 13 of 13 PASS, 47 links, 0 broken; `Get-FileHash` comparison: changed README.md only; 13 files. `Select-String "CURRENT_TASK"` on README.md left one match, the documentation-index row (line 41), noted as a remaining point and addressed in PH0-005.
+
+---
+
+### PH0-005 – Documentation consistency checks (2026-12-05)
+
+**Type:** documentation checks only. No software tests. **Evidence source:** executed and reported by Claude Code (the implementer); not yet independently verified.
+
+Command: `python -I validate_ph0005.py "D:\Anime App"` (temporary read-only script in Claude Code's session scratch folder, outside the project). File hashes exclude the `.git` folder.
+
+| # | Check | Executed | Result | Output / notes |
+|---|---|---|---|---|
+| P1 | Internal links and anchors resolve | Yes | **PASS** | 53 links, 0 broken |
+| P2 | README current task = PH0-005; ROADMAP task-history link kept; no CURRENT_TASK link in the status row | Yes | **PASS** | |
+| P3 | ROADMAP Phase 0 row: In progress, current task PH0-005 | Yes | **PASS** | |
+| P4 | CURRENT_TASK task card = PH0-005 (not PH0-003) | Yes | **PASS** | |
+| P5 | No conflicting current-task references in README, ROADMAP, CURRENT_TASK | Yes | **FAIL → reviewed, false positives** | 4 hits, all checked by hand. ROADMAP.md:67 and CURRENT_TASK.md:63 are the **PH0-005** rows, whose title contains "PH0-004". CURRENT_TASK.md:23 reads "PH0-005 as the current task; PH0-004 kept in the record". CURRENT_TASK.md:106 is inside the preserved historical PH0-003 card. No real conflict. |
+| P6 | ROADMAP history: PH0-001 to PH0-004 Owner Accepted, PH0-005 current | Yes | **PASS** | |
+| P7 | CURRENT_TASK history: PH0-001 to PH0-004 Owner Accepted, PH0-005 current | Yes | **PASS** | |
+| P8 | PH0-004 acceptance recorded in WORK_LOG, CHANGELOG, TEST_REPORT | Yes | **PASS** | |
+| P9 | PH0-005 not marked Owner Accepted anywhere | Yes | **PASS** | |
+| P10 | CURRENT_TASK keeps separate approval / implementation / review / acceptance statuses | Yes | **PASS** | |
+| P11 | Historical task cards preserved (PH0-003 and PH0-001 cards; PH0-004 summary) | Yes | **PASS** | |
+| P12 | WORK_LOG earlier entries preserved, newest first | Yes | **PASS** | 11 entries |
+| P13 | Gate 0 Not passed | Yes | **PASS** | |
+| P14 | D0.1–D0.7 statuses unchanged (Not started) | Yes | **PASS** | 7 rows |
+| P15 | TEST_REPORT labels PH0-004 evidence as implementer-reported | Yes | **PASS** | |
+| P16 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; 13 files before and after (excluding `.git`) |
+
+**Summary:** 15 of 16 checks passed. The one failure (P5) was reviewed by hand: four false positives, no real conflict.

@@ -4,6 +4,36 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-005 – PH0-004 Acceptance & Documentation Synchronization
+
+- **Approval:** the specification was issued as "Awaiting Owner Approval". Claude Code did not start until the owner approved it in chat on 2026-12-05 ("Yes, start PH0-005"). Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.
+- **Implementation (2026-12-05):**
+  - `README.md`: "Current task" row now names PH0-005 and says PH0-001 to PH0-004 are Owner Accepted. ROADMAP task-history link kept; no direct CURRENT_TASK link added to the status row. Documentation-index description for CURRENT_TASK.md updated to "Current task record…".
+  - `docs/ROADMAP.md`: PH0-004 now Owner Accepted; PH0-005 added as the current task; Phase 0 status row names PH0-005. Phase 0 still In progress, Gate 0 still Not passed, D0.1–D0.7 statuses unchanged.
+  - `docs/CURRENT_TASK.md`: PH0-005 task card with separate approval / implementation / review / acceptance statuses. Task history lists PH0-001 to PH0-004 as Owner Accepted. The PH0-003 card is preserved, a PH0-004 summary card was added, and the PH0-001 card is kept.
+  - `docs/WORK_LOG.md`: this entry and the PH0-004 entry below.
+  - `docs/TEST_REPORT.md`: PH0-004 validation evidence (implementer-reported) and PH0-005 checks.
+  - `docs/CHANGELOG.md`: PH0-004 and PH0-005 entries.
+- **Observation, not acted on (outside scope):** before starting, Claude Code found that `D:\Anime App\.git` exists (created 2026-12-04 23:43:03, last modified 2026-12-05 00:58:02) and `git` is now on PATH. During PH0-002 and the initial inspection, Git was not found. Claude Code did not install or initialise Git and ran no git commands. This conflicts with D-011, README's "Version control" row, OI-003 and the PH0-002 record. The owner was told and chose to handle it in a separate task. No change was made here.
+- **Review status:** not yet independently reviewed. **Owner acceptance:** not accepted.
+
+---
+
+## 2026-12-05 – PH0-004 – Documentation Consistency Correction (Owner Accepted)
+
+- **Approval:** PH0-004 brief issued as "Owner Approved – Ready for Implementation".
+- **Implementation (2026-12-05), files changed: README.md, docs/ROADMAP.md, docs/ARCHITECTURE.md:**
+  - `README.md`: "Current task" row changed from PH0-001 to PH0-004, with links to the ROADMAP task history and CURRENT_TASK.md.
+  - `docs/ROADMAP.md`: Phase 0 status row changed to "In progress (current task: PH0-004; Gate 0 not passed)". The "Supporting task: PH0-001" line was replaced by a "Phase 0 task history" table (PH0-001 to PH0-003 Owner Accepted; PH0-004 current).
+  - `docs/ARCHITECTURE.md`: the Python row in §6 now refers to two verified installations. New §6.0 lists system Python 3.15.2 (`C:\Python315\python.exe`) and Blender's bundled Python 3.13.13 (`C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe`) with their roles. Python 3.13 stated as a candidate for evaluation only; D-009 and P-007 (Pending) kept; runtime compatibility stated as not tested.
+- **Validation (implementer-reported):** `validate_ph0004.py` 13 of 13 PASS (48 links, 0 broken). Changed files: README.md, docs/ARCHITECTURE.md, docs/ROADMAP.md; DECISIONS.md hash unchanged; 13 files before and after. Details: [TEST_REPORT.md](TEST_REPORT.md) (PH0-004 section).
+- **Review correction (2026-12-05):** on review, the README status-row link "task card: docs/CURRENT_TASK.md" was removed, because CURRENT_TASK.md still held the PH0-003 card. README.md only. Re-run: 13 of 13 PASS (47 links, 0 broken); changed: README.md only; 13 files.
+- **Resolves** the "known stale text" listed in the PH0-003 entry below (README current task, ROADMAP PH0-001 references, ARCHITECTURE Python row). That entry is kept unchanged as history.
+- **Remaining after PH0-004 (reported at the time):** CURRENT_TASK.md still showed PH0-003; WORK_LOG, TEST_REPORT and CHANGELOG did not record PH0-004; the ARCHITECTURE §6 table header "(2026-12-04)" and the OpenCV/MediaPipe/COLMAP availability cells predate PH0-002. The first two are addressed by PH0-005; the ARCHITECTURE items remain.
+- **Status:** **Owner Accepted** (stated in the PH0-005 brief; recorded 2026-12-05; the exact acceptance date was not stated).
+
+---
+
 ## 2026-12-05 – PH0-003 – PH0-002 Documentation Synchronization
 
 - **Approval:** PH0-003 approved by the owner as written (2026-12-05). Documentation-only. Allowed files: CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, OPEN_ISSUES.md, CHANGELOG.md. DECISIONS.md only for a factual status correction.

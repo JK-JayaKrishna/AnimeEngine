@@ -4,6 +4,30 @@ Record of created and changed project files. Newest first. There is no software 
 
 ---
 
+## [Unreleased] – 2026-12-05 – PH0-005 PH0-004 acceptance & documentation synchronisation
+
+### Changed
+- `README.md`: current task now PH0-005 (PH0-001 to PH0-004 noted as Owner Accepted); ROADMAP task-history link kept; documentation-index description for CURRENT_TASK.md updated.
+- `docs/ROADMAP.md`: PH0-004 marked Owner Accepted; PH0-005 added as the current task; Phase 0 status row names PH0-005 (still In progress; Gate 0 still Not passed).
+- `docs/CURRENT_TASK.md`: PH0-005 task card; task history PH0-001 to PH0-004 Owner Accepted; PH0-004 summary card added; PH0-003 and PH0-001 cards preserved.
+- `docs/WORK_LOG.md`: PH0-004 completion/acceptance entry and PH0-005 entry.
+- `docs/TEST_REPORT.md`: PH0-004 validation evidence (implementer-reported) and PH0-005 consistency checks.
+- `docs/CHANGELOG.md`: this entry and the PH0-004 entry below.
+
+---
+
+## [Unreleased] – 2026-12-05 – PH0-004 documentation consistency correction (Owner Accepted)
+
+### Changed
+- `README.md`: "Current task" row changed from PH0-001 to PH0-004. Review correction: removed the status-row link to CURRENT_TASK.md (it still held the PH0-003 card).
+- `docs/ROADMAP.md`: Phase 0 status names the current task; "Supporting task: PH0-001" replaced by a "Phase 0 task history" table.
+- `docs/ARCHITECTURE.md`: Python row updated; new §6.0 lists system Python 3.15.2 and Blender's bundled Python 3.13.13 with paths and roles. 3.13 is a candidate only (D-009, P-007 Pending).
+
+### Status
+- Owner Accepted (recorded in PH0-005). The CHANGELOG entry was added in PH0-005 because PH0-004's scope did not include this file.
+
+---
+
 ## [Unreleased] – 2026-12-05 – PH0-003 PH0-002 documentation synchronisation
 
 ### Changed

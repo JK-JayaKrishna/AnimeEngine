@@ -9,7 +9,7 @@ A planned, code-driven system for turning **reference images** into **3D anime c
 | Item | Status |
 |---|---|
 | Current phase | **Phase 0 – Research, feasibility and architecture** (not complete) |
-| Current task | PH0-004 – Documentation Consistency Correction (owner-approved). Task history and accepted tasks: [docs/ROADMAP.md](docs/ROADMAP.md#phase-0-task-history); task card: [docs/CURRENT_TASK.md](docs/CURRENT_TASK.md) |
+| Current task | PH0-005 – PH0-004 Acceptance & Documentation Synchronization (owner-approved). Earlier tasks PH0-001 to PH0-004 are Owner Accepted. Task history and accepted tasks: [docs/ROADMAP.md](docs/ROADMAP.md#phase-0-task-history) |
 | Source code | None. No production implementation is authorised yet. |
 | Version control | None. Git is not installed and the folder is not a repository. Git installation and repository initialisation are outside the approved project scope (D-011, see [docs/DECISIONS.md](docs/DECISIONS.md)). |
 
@@ -38,7 +38,7 @@ Full list: [docs/DECISIONS.md](docs/DECISIONS.md).
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Phases 0–10, quality gates and current status. |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Proposed layers, data flow, pipelines and candidate tools (not final). |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Approved owner decisions and pending decisions. |
-| [docs/CURRENT_TASK.md](docs/CURRENT_TASK.md) | The single task currently approved/in progress. |
+| [docs/CURRENT_TASK.md](docs/CURRENT_TASK.md) | Current task record: the task card for the current owner-approved task, the task history with accepted statuses, and preserved earlier task details. |
 | [docs/WORK_LOG.md](docs/WORK_LOG.md) | Dated record of work sessions. |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Test strategy and actual validation results. |
 | [docs/OPEN_ISSUES.md](docs/OPEN_ISSUES.md) | Risks, unknowns and open questions. |
