@@ -11,7 +11,7 @@ Source: Blueprint §8 (roadmap), §9 (testing and quality gates), §13 (Phase 0 
 
 | Phase | Name | Quality gate to exit | Status |
 |---|---|---|---|
-| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (PH0-001 documentation) |
+| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (current task: PH0-004; Gate 0 not passed) |
 | 1 | Image analysis and reference preparation prototype | Gate 1 | Not started |
 | 2 | 3D base mesh and face reconstruction prototype | Gate 2 | Not started |
 | 3 | Full character construction | Gate 3 | Not started |
@@ -54,7 +54,18 @@ Phase 0 is the first work package after the blueprint is reviewed and approved (
 | D0.6 | Development backlog | Ordered epics, tasks, dependencies and acceptance criteria | Approved implementation sequence | Not started |
 | D0.7 | Setup plan | Environment, installs, version pins, sample assets and run instructions | Reproducible setup on target PC | Not started |
 
-Supporting task: **PH0-001** – documentation foundation (this documentation set). Status: see [CURRENT_TASK.md](CURRENT_TASK.md).
+### Phase 0 task history
+
+Supporting tasks for Phase 0. Accepted tasks do not by themselves complete any D0.x deliverable or pass Gate 0.
+
+| Task ID | Title | Type | Status |
+|---|---|---|---|
+| PH0-001 | Create Project Documentation Foundation (including follow-up CLAUDE.md corrections and documentation synchronisations) | Documentation | **Owner Accepted** |
+| PH0-002 | Environment & Compatibility Audit | Read-only audit | **Owner Accepted** |
+| PH0-003 | PH0-002 Documentation Synchronization | Documentation | **Owner Accepted** |
+| PH0-004 | Documentation Consistency Correction | Documentation | **Current task:** owner-approved, in progress / awaiting review |
+
+Task details and evidence: [CURRENT_TASK.md](CURRENT_TASK.md), [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md).
 
 ### Phase 0 experiments to prioritise (Blueprint §13.1) – all **Experimental**, each needs individual task approval (D-008)
 

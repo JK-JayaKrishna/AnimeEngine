@@ -9,7 +9,7 @@ A planned, code-driven system for turning **reference images** into **3D anime c
 | Item | Status |
 |---|---|
 | Current phase | **Phase 0 – Research, feasibility and architecture** (not complete) |
-| Current task | PH0-001 – Create project documentation foundation (see [docs/CURRENT_TASK.md](docs/CURRENT_TASK.md)) |
+| Current task | PH0-004 – Documentation Consistency Correction (owner-approved). Task history and accepted tasks: [docs/ROADMAP.md](docs/ROADMAP.md#phase-0-task-history); task card: [docs/CURRENT_TASK.md](docs/CURRENT_TASK.md) |
 | Source code | None. No production implementation is authorised yet. |
 | Version control | None. Git is not installed and the folder is not a repository. Git installation and repository initialisation are outside the approved project scope (D-011, see [docs/DECISIONS.md](docs/DECISIONS.md)). |
 

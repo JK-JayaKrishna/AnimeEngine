@@ -151,7 +151,7 @@ Blueprint §7: *"These are candidates for Phase 0 evaluation, not approved final
 | Technology | Potential role | Why evaluate it | Caution (from blueprint) | Local availability (2026-12-04) |
 |---|---|---|---|---|
 | Blender + Python API | 3D scene, mesh, armature, materials, keyframes, camera, rendering | Scriptable 3D application; Python API can create and edit scene data | Blender is a 3D engine/workspace, not an automatic image-to-character solution | **Verified installed:** Blender 5.3 at `C:\Program Files\Blender Foundation\Blender 5.3\` (not on PATH). Suitability **not tested**. |
-| Python | Orchestration, processing, project tools, automation | Good glue language; accessible for learning | Keep heavy geometry/rendering in specialised libraries/Blender | **Verified installed:** Python 3.15.2 (only version found). Library compatibility **not tested** (D-009, P-007). |
+| Python | Orchestration, processing, project tools, automation | Good glue language; accessible for learning | Keep heavy geometry/rendering in specialised libraries/Blender | **Two installations verified** (PH0-002, 2026-12-05): system Python 3.15.2 and Blender's bundled Python 3.13.13. See §6.0. Library runtime compatibility **not tested** (D-009, P-007). |
 | OpenCV | Image loading, filtering, contours, calibration, traditional CV | Non-generative image-processing toolkit | Does not automatically understand anime semantics or reconstruct full 3D characters | Not checked / not installed |
 | MediaPipe Face Landmarker (optional) | Human facial landmarks and expressions | Can output facial landmarks and blendshape scores | ML-based (analysis, not generation). ML analysis category approved (D-003); installing it still needs task approval. | Not checked / not installed |
 | COLMAP (conditional) | Multi-view real-photo 3D reconstruction | Structure-from-Motion / Multi-View Stereo from overlapping views | Best for textured real-world photo collections; not a default solution for flat anime drawings | Not found on PATH |
@@ -159,6 +159,21 @@ Blueprint §7: *"These are candidates for Phase 0 evaluation, not approved final
 | OpenToonz (optional later) | 2D frame-by-frame / 2D compositing | Could support hand-drawn 2D elements | Do not add unless a 2D workflow proves necessary | Not checked |
 
 "Verified installed" means only that the program was found on this PC on 2026-12-04. It does **not** mean it was tested for this project.
+
+### 6.0 Python installations (verified in PH0-002, 2026-12-05)
+
+There are two separate Python installations on the target PC. They are independent: packages installed in one are not available in the other.
+
+| Installation | Version | Path | Role (what it is) | Evidence |
+|---|---|---|---|---|
+| **System Python** | 3.15.2 (standard build, not free-threaded) | `C:\Python315\python.exe` | General-purpose Python interpreter installed on Windows. Blender does not use it. Only `pip` is installed in it. | `py -0p`; `python -I -c "sys.version"`; `pip list` (TEST_REPORT.md, PH0-002 E2) |
+| **Blender bundled Python** | 3.13.13 | `C:\Program Files\Blender Foundation\Blender 5.3\5.3\python\bin\python.exe` (bundled with Blender 5.3.0) | The interpreter Blender uses to run its Python API (`bpy`) and any scripts run inside Blender. Ships with numpy 2.3.4. | Bundled `python.exe -I -c "sys.version"`; `blender --background … --python-expr` → `BPY_OK 5.3.0`, `PYTHON 3.13.13` (TEST_REPORT.md, PH0-002 E2) |
+
+- **Which Python the project's own tools will use is not decided** (P-007, **Pending**).
+- **D-009 applies:** Python compatibility must be tested before selecting a version.
+- **Python 3.13 is a candidate for evaluation only, not an approved selection.** It is a candidate because it matches Blender's bundled version, and OpenCV-Python and MediaPipe officially list 3.13 as supported (PH0-002, E4).
+- Python 3.15 is not officially listed as supported by OpenCV-Python or MediaPipe, and pycolmap publishes no 3.15 wheel (PH0-002, E4).
+- **Runtime compatibility of any candidate package has not been tested** on either Python installation.
 
 ### 6.1 Technology selection rules (Blueprint §7.1)
 
