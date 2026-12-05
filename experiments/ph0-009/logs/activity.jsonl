@@ -22,3 +22,10 @@ THIS IS NOT JSON - PH0-009 T6 deliberate malformed line
 {"ts": "2026-12-05T21:32:45+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Copy-Item", "status": "success", "exit_code": null, "duration_ms": 129}
 {"ts": "2026-12-05T21:32:49+05:30", "event": "PostToolUse", "tool": "Bash", "path": null, "program": "sleep", "status": "success", "exit_code": null, "duration_ms": 23}
 {"ts": "2026-12-05T21:32:52+05:30", "event": "Stop", "tool": null, "path": null, "program": null, "status": "turn_end", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:33:38+05:30", "event": "PostToolUse", "tool": "Bash", "path": null, "program": "grep", "status": "success", "exit_code": null, "duration_ms": 308}
+{"ts": "2026-12-05T21:33:44+05:30", "event": "PostToolUse", "tool": "mcp__ccd_turn__update_plan", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 25}
+{"ts": "2026-12-05T21:33:45+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "<complex command>", "status": "success", "exit_code": null, "duration_ms": 208}
+{"ts": "2026-12-05T21:33:45+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__preview_stop", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 12}
+{"ts": "2026-12-05T21:33:49+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__javascript_tool", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 15}
+{"ts": "2026-12-05T21:33:52+05:30", "event": "PostToolUseFailure", "tool": "PowerShell", "path": null, "program": "Test-NetConnection", "status": "failure", "exit_code": 1, "duration_ms": 3444}
+{"ts": "2026-12-05T21:33:57+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Anime", "status": "success", "exit_code": null, "duration_ms": 172}

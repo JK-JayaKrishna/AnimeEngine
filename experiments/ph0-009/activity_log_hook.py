@@ -91,6 +91,10 @@ def program_name(command):
         first = text[1:end] if end > 0 else text[1:]
     else:
         first = re.split(r"[\s;|&()]", text, maxsplit=1)[0]
+        # A variable assignment or quoted value is not a program name
+        # (fix after live test: '$l="D:\Anime ...' was logged as 'Anime').
+        if first.startswith("$") or any(c in first for c in "=\"'`"):
+            return "<complex command>"
     base = re.split(r"[\\/]", first)[-1]
     base = re.sub(r"\.(exe|cmd|bat|ps1)$", "", base, flags=re.IGNORECASE)
     return base if SAFE_PROGRAM.match(base) else "<complex command>"

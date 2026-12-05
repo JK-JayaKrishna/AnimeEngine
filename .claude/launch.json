@@ -1,5 +1,0 @@
-{ "version": "0.0.1",
-  "configurations": [ { "name": "ph0009-viewer",
-    "runtimeExecutable": "C:/Python315/python.exe",
-    "runtimeArgs": ["-m", "http.server", "8765", "--bind", "127.0.0.1", "--directory", "D:/Anime App/experiments/ph0-009"],
-    "port": 8765 } ] }

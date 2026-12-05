@@ -36,6 +36,8 @@ CASES = [
         "tool_input": {"command": "python -I x.py " + SECRET}, "tool_response": {"stdout": SECRET}, "duration_ms": 900}),
     ("powershell complex", {"hook_event_name": "PostToolUse", "tool_name": "PowerShell", "cwd": PROJECT,
         "tool_input": {"command": "$x='" + SECRET + "'; echo $x"}}),
+    ("assignment with path", {"hook_event_name": "PostToolUse", "tool_name": "PowerShell", "cwd": PROJECT,
+        "tool_input": {"command": "$l=\"D:\\Anime App\\x\"; $t=\"C:\\x\\" + SECRET + "\"; Get-Content $l"}}),
     ("powershell quoted path", {"hook_event_name": "PostToolUse", "tool_name": "PowerShell", "cwd": PROJECT,
         "tool_input": {"command": "& \"C:\\Program Files\\Blender Foundation\\Blender 5.3\\blender.exe\" --version"}}),
     ("failure with exit code", {"hook_event_name": "PostToolUseFailure", "tool_name": "PowerShell", "cwd": PROJECT,
@@ -101,6 +103,8 @@ def main():
     check("secret-named path hidden", by["secret-named path"]["path"] == "<sensitive path hidden>")
     check("simple command -> program 'python' only", by["powershell simple"]["program"] == "python")
     check("complex command -> '<complex command>'", by["powershell complex"]["program"] == "<complex command>")
+    check("assignment with path -> '<complex command>' (no 'Anime')",
+          by["assignment with path"]["program"] == "<complex command>" and "Anime" not in text)
     check("quoted exe path -> 'blender'", by["powershell quoted path"]["program"] == "blender")
     check("failure -> status failure, exit_code 3",
           by["failure with exit code"]["status"] == "failure" and by["failure with exit code"]["exit_code"] == 3)

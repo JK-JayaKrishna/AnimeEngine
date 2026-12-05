@@ -1,0 +1,32 @@
+﻿Baseline: before hooks were enabled (19 files). Compared: after cleanup. .git excluded.
+unchanged: Anime_Animation_Development_System_Blueprint_v1.docx
+unchanged: CLAUDE.md
+unchanged: docs\ARCHITECTURE.md
+unchanged: docs\CHANGELOG.md
+unchanged: docs\CURRENT_TASK.md
+unchanged: docs\DECISIONS.md
+unchanged: docs\OPEN_ISSUES.md
+unchanged: docs\PROJECT_MASTER.md
+unchanged: docs\requirements\README.md
+unchanged: docs\ROADMAP.md
+unchanged: docs\TEST_REPORT.md
+unchanged: docs\WORK_LOG.md
+CHANGED:   experiments\ph0-009\activity_log_hook.py
+CHANGED:   experiments\ph0-009\evidence\offline_test_logs\activity.jsonl
+unchanged: experiments\ph0-009\evidence\offline_test_logs\activity.lock
+NEW:       experiments\ph0-009\evidence\resource_test_logs\activity.jsonl
+NEW:       experiments\ph0-009\evidence\resource_test_logs\activity.lock
+unchanged: experiments\ph0-009\evidence\T6_offline_test_output.txt
+NEW:       experiments\ph0-009\evidence\T6_offline_test_output_after_fix.txt
+NEW:       experiments\ph0-009\evidence\T7_resource_measurements.txt
+NEW:       experiments\ph0-009\evidence\T8_viewer_screenshot.jpg
+NEW:       experiments\ph0-009\evidence\test_files\.env
+NEW:       experiments\ph0-009\evidence\test_files\privacy_test.txt
+NEW:       experiments\ph0-009\logs\activity.jsonl
+NEW:       experiments\ph0-009\measure_resources.py
+NEW:       experiments\ph0-009\sample_activity_log.jsonl
+CHANGED:   experiments\ph0-009\test_offline.py
+unchanged: experiments\ph0-009\viewer.html
+unchanged: README.md
+files before: 19  after: 29
+.claude folder exists: False
