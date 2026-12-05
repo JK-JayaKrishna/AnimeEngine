@@ -9,7 +9,7 @@ A planned, code-driven system for turning **reference images** into **3D anime c
 | Item | Status |
 |---|---|
 | Current phase | **Phase 0 – Research, feasibility and architecture** (not complete) |
-| Current task | PH0-006 – PH0-005 Acceptance & Documentation Synchronization (owner-approved). Earlier tasks PH0-001 to PH0-005 are Owner Accepted. Task history and accepted tasks: [docs/ROADMAP.md](docs/ROADMAP.md#phase-0-task-history) |
+| Current task | PH0-007 – PH0-006 Acceptance Synchronization (owner-issued brief; not marked implemented). Earlier tasks PH0-001 to PH0-006 are Owner Accepted. Task history and accepted tasks: [docs/ROADMAP.md](docs/ROADMAP.md#phase-0-task-history) |
 | Source code | None. No production implementation is authorised yet. |
 | Version control | None. Git is not installed and the folder is not a repository. Git installation and repository initialisation are outside the approved project scope (D-011, see [docs/DECISIONS.md](docs/DECISIONS.md)). |
 

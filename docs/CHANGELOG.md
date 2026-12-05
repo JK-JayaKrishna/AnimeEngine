@@ -4,6 +4,21 @@ Record of created and changed project files. Newest first. There is no software 
 
 ---
 
+## [Unreleased] – 2026-12-05 – PH0-007 PH0-006 acceptance synchronisation
+
+### Changed
+- `README.md`: current task now PH0-007; PH0-001 to PH0-006 noted as Owner Accepted.
+- `docs/ROADMAP.md`: PH0-006 marked Owner Accepted on 2026-12-05 (implementation completed; independent review completed); PH0-007 added as the current task; Phase 0 status row names PH0-007 (still In progress; Gate 0 still Not passed).
+- `docs/CURRENT_TASK.md`: PH0-007 task card (not marked implemented); PH0-006 Owner Accepted in the task history; PH0-006 card preserved with final statuses; earlier cards kept.
+- `docs/WORK_LOG.md`: PH0-006 acceptance entry and PH0-007 entry.
+- `docs/TEST_REPORT.md`: PH0-006 status update and PH0-007 consistency checks.
+- `docs/CHANGELOG.md`: this entry.
+
+### Status
+- PH0-006: Owner Accepted (2026-12-05). This includes the PH0-006 independent-review correction to the Q8 notes in TEST_REPORT.md.
+
+---
+
 ## [Unreleased] – 2026-12-05 – PH0-006 PH0-005 acceptance & documentation synchronisation
 
 ### Changed

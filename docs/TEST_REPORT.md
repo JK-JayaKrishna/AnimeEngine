@@ -259,3 +259,34 @@ Command: `python -I validate_ph0006.py "D:\Anime App"` (temporary read-only scri
 | Q16 | Only the six approved files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; unchanged = blueprint, CLAUDE.md, ARCHITECTURE.md, DECISIONS.md, OPEN_ISSUES.md, PROJECT_MASTER.md, requirements/README.md; 13 files before and after |
 
 **Summary:** 15 of 16 checks passed. The one failure (Q8) was reviewed by hand and is a false positive.
+
+**Status update (recorded in PH0-007):** PH0-006 **Owner Accepted** on 2026-12-05. Implementation completed; independent review completed (the independent documentation review verified the corrected Q8 evidence notes). The results above are implementer-reported; the reviewer's own check outputs are not recorded here.
+
+---
+
+### PH0-007 – Documentation consistency checks (2026-12-05)
+
+**Type:** documentation checks only. No software tests. **Evidence source:** executed and reported by Claude Code (the implementer); not yet independently verified.
+
+Command: `python -I validate_ph0007.py "D:\Anime App"` (temporary read-only script in Claude Code's session scratch folder, outside the project). File hashes exclude the `.git` folder; no Git commands were run. The script was run before this table was written and re-run after it; both runs gave the same results (R8: the same single hit, line 263; this table adds no new hit).
+
+| # | Check | Executed | Result | Output / notes |
+|---|---|---|---|---|
+| R1 | Internal links and anchors resolve | Yes | **PASS** | 58 links, 0 broken |
+| R2 | Every current-task marker names the new current task: README status row, ROADMAP Phase 0 row, CURRENT_TASK card, exactly one "Current task" row in each history table | Yes | **PASS** | All five markers name the new task |
+| R3 | ROADMAP history: PH0-001 to PH0-006 Owner Accepted | Yes | **PASS** | |
+| R4 | CURRENT_TASK history: PH0-001 to PH0-006 Owner Accepted | Yes | **PASS** | |
+| R5 | PH0-006 acceptance date 2026-12-05 and separate implementation / review / acceptance statuses | Yes | **PASS** | CURRENT_TASK and ROADMAP rows |
+| R6 | README lists PH0-001 to PH0-006 as accepted | Yes | **PASS** | |
+| R7 | PH0-006 acceptance recorded in WORK_LOG, CHANGELOG, TEST_REPORT | Yes | **PASS** | |
+| R8 | New current task not marked implemented or accepted in any of the six files | Yes | **FAIL → reviewed, false positive** | 1 hit: TEST_REPORT.md line 263, the PH0-006 status update above. That line names the new task only as the place where the update was recorded; the acceptance it states belongs to PH0-006. The CURRENT_TASK card shows implementation "Not started – not marked implemented" and acceptance "Not accepted yet". |
+| R9 | CURRENT_TASK has separate approval / implementation / review / acceptance fields | Yes | **PASS** | |
+| R10 | Earlier task cards preserved (PH0-006, PH0-005, PH0-004, PH0-003, PH0-001) | Yes | **PASS** | |
+| R11 | Phase 0 In progress; Gate 0 Not passed | Yes | **PASS** | |
+| R12 | D0.1–D0.7 still Not started | Yes | **PASS** | 7 rows |
+| R13 | README "Version control" row unchanged | Yes | **PASS** | Exact string match |
+| R14 | WORK_LOG history preserved, newest first | Yes | **PASS** | 15 entries |
+| R15 | PH0-006 summary wording left unchanged (out of scope) | Yes | **PASS** | |
+| R16 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; unchanged = blueprint, CLAUDE.md, ARCHITECTURE.md, DECISIONS.md, OPEN_ISSUES.md, PROJECT_MASTER.md, requirements/README.md; 13 files before and after |
+
+**Summary:** 15 of 16 checks passed. The one failure (R8) was reviewed by hand: one false positive, no real conflict.

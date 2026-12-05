@@ -4,6 +4,33 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-007 – PH0-006 Acceptance Synchronization
+
+- **Brief:** PH0-007 task brief issued by the owner on 2026-12-05. It has no separate approval-status line; Claude Code treated it as the owner's instruction to carry out the listed documentation updates. Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.
+- **Edits (2026-12-05):**
+  - `README.md`: "Current task" row now names PH0-007 and says PH0-001 to PH0-006 are Owner Accepted.
+  - `docs/ROADMAP.md`: PH0-006 now Owner Accepted on 2026-12-05 (implementation completed; independent review completed). PH0-007 added as the current task. Phase 0 status row names PH0-007. Phase 0 still In progress, Gate 0 still Not passed, D0.1–D0.7 unchanged.
+  - `docs/CURRENT_TASK.md`: PH0-007 task card. PH0-006 recorded as Owner Accepted in the task history. PH0-006 card preserved under "Previous task records" with its final statuses. Earlier cards kept.
+  - `docs/WORK_LOG.md`: this entry and the PH0-006 acceptance entry below.
+  - `docs/TEST_REPORT.md`: PH0-006 status update and PH0-007 checks.
+  - `docs/CHANGELOG.md`: PH0-007 entry.
+- **Not changed (by instruction):** the singular "is a false positive" wording in the PH0-006 summary line of TEST_REPORT.md.
+- **Status:** PH0-007 is **not marked implemented**, as the brief directs. **Review status:** not yet independently reviewed. **Owner acceptance:** not accepted.
+
+---
+
+## 2026-12-05 – PH0-006 owner acceptance recorded
+
+- The owner explicitly accepted **PH0-006** on 2026-12-05 (stated in the PH0-007 brief).
+- Recorded statuses:
+  - Implementation: **Completed** (including the independent-review correction to the Q8 notes in TEST_REPORT.md).
+  - Independent review: **Completed**. The independent documentation review verified the corrected Q8 evidence notes. The PH0-006 check results remain implementer-reported; the reviewer's own check outputs are not recorded in this repository.
+  - Owner acceptance: **Accepted**.
+- Known minor wording point kept as is: the PH0-006 summary line in TEST_REPORT.md says "is a false positive" (singular) although Q8 records two hits.
+- The PH0-006 entry below still reads "not yet independently reviewed / not accepted". It is kept unchanged as history; this entry supersedes its status.
+
+---
+
 ## 2026-12-05 – PH0-006 – PH0-005 Acceptance & Documentation Synchronization
 
 - **Approval:** PH0-006 brief issued as "Owner Approved – Implementation Authorized" (received 2026-12-05). Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md. Git-related content, `.git`, Git commands and D-011 must remain untouched.
