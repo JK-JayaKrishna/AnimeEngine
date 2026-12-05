@@ -1,0 +1,29 @@
+﻿PASS | one log line per input (19 lines for 19 inputs)
+PASS | every exit code is 0
+PASS | no stdout/stderr output from the hook
+PASS | every record has exactly the allow-listed keys
+PASS | fake secret absent from log
+PASS | user folder name absent from log
+PASS | read inside project -> relative path, success, 12 ms
+PASS | outside path hidden
+PASS | .env path hidden
+PASS | secret-named path hidden
+PASS | simple command -> program 'python' only
+PASS | complex command -> '<complex command>'
+PASS | quoted exe path -> 'blender'
+PASS | failure -> status failure, exit_code 3
+PASS | interrupt -> status interrupted, no exit code
+PASS | stop -> turn_end, no message text
+PASS | mcp tool -> tool name only
+PASS | missing fields -> nulls, no crash
+PASS | wrong types -> safe nulls
+PASS | unknown event -> 'unknown_event'
+PASS | malformed JSON -> hook_input_error record
+PASS | empty input -> hook_input_error record
+PASS | JSON array -> hook_input_error record
+PASS | invalid UTF-8 -> hook_input_error record
+PASS | no hook_errors.log written
+
+Per-run wall time incl. Python start-up (ms): min 60, median 64, max 89 over 19 runs
+
+SUMMARY: 0 failed

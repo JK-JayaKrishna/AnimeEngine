@@ -1,0 +1,19 @@
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "Read", "path": "docs/ROADMAP.md", "program": null, "status": "success", "exit_code": null, "duration_ms": 12}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "Write", "path": "experiments/ph0-009/x.txt", "program": null, "status": "success", "exit_code": null, "duration_ms": 5}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "Read", "path": "<outside project>", "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "Read", "path": "<sensitive path hidden>", "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "Edit", "path": "<sensitive path hidden>", "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "python", "status": "success", "exit_code": null, "duration_ms": 900}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "<complex command>", "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "blender", "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUseFailure", "tool": "PowerShell", "path": null, "program": "exit", "status": "failure", "exit_code": 3, "duration_ms": 40}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUseFailure", "tool": "Bash", "path": null, "program": "sleep", "status": "interrupted", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "Stop", "tool": null, "path": null, "program": null, "status": "turn_end", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:12+05:30", "event": "PostToolUse", "tool": "mcp__x__y", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "PostToolUse", "tool": null, "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "PostToolUse", "tool": null, "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "unknown_event", "tool": "Read", "path": null, "program": null, "status": "unknown", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "hook_input_error", "tool": null, "path": null, "program": null, "status": "error", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "hook_input_error", "tool": null, "path": null, "program": null, "status": "error", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "hook_input_error", "tool": null, "path": null, "program": null, "status": "error", "exit_code": null, "duration_ms": null}
+{"ts": "2026-12-05T21:27:13+05:30", "event": "hook_input_error", "tool": null, "path": null, "program": null, "status": "error", "exit_code": null, "duration_ms": null}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PH0-009 Activity Log Viewer (experiment)</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; margin: 16px; color: #222; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .note { color: #666; font-size: 12px; margin-bottom: 10px; }
+  .bar { margin: 8px 0; font-size: 13px; }
+  .bar span { margin-right: 14px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border-bottom: 1px solid #ddd; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #f3f3f3; }
+  tr.failure td, tr.interrupted td { background: #fdecea; }
+  tr.turn_end td { background: #eef4fd; }
+  tr.error td, tr.unknown td { background: #fff6dd; }
+  .ok { color: #1b7f3b; font-weight: 600; }
+  .bad { color: #b3261e; font-weight: 600; }
+  #warn { color: #8a5a00; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>Development activity log – PH0-009 experiment</h1>
+<div class="note">Read-only view of logs/activity.jsonl. Newest first. Refreshes every 5 seconds. Shows only allow-listed fields.</div>
+<div class="bar" id="counts"></div>
+<div id="warn"></div>
+<table>
+  <thead><tr><th>Time</th><th>What happened</th><th>Result</th><th>Duration</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<script>
+"use strict";
+const ACTIONS = { Read: "Read file", Edit: "Edited file", Write: "Wrote file", NotebookEdit: "Edited notebook",
+  Glob: "Searched for files", Grep: "Searched text in", Bash: "Ran command", PowerShell: "Ran command" };
+
+function describe(r) {
+  if (r.event === "Stop") return "Claude finished a turn";
+  if (r.event === "hook_input_error") return "Hook received unreadable input";
+  const tool = typeof r.tool === "string" ? r.tool : "unknown tool";
+  let text = ACTIONS[tool] || ("Used tool " + tool);
+  if (r.path) text += " " + r.path;
+  if (r.program) text += ": " + r.program;
+  return text;
+}
+
+function result(r) {
+  if (r.status === "success") return ["OK", "ok"];
+  if (r.status === "failure") return ["FAILED" + (Number.isInteger(r.exit_code) ? " (exit code " + r.exit_code + ")" : ""), "bad"];
+  if (r.status === "interrupted") return ["Interrupted", "bad"];
+  if (r.status === "turn_end") return ["Turn ended", ""];
+  return [String(r.status || "unknown"), ""];
+}
+
+function cell(tr, text, cls) {
+  const td = document.createElement("td");
+  td.textContent = text;            // textContent: log values are never run as HTML
+  if (cls) td.className = cls;
+  tr.appendChild(td);
+}
+
+async function load() {
+  let text;
+  try {
+    const resp = await fetch("logs/activity.jsonl?t=" + Date.now(), { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    text = await resp.text();
+  } catch (e) {
+    document.getElementById("warn").textContent = "Could not read the log (" + e.message + "). The log file itself is not affected.";
+    return;
+  }
+  const records = [];
+  let bad = 0;
+  for (const line of text.split("\n")) {
+    if (!line.trim()) continue;
+    try {
+      const r = JSON.parse(line);
+      if (r && typeof r === "object" && !Array.isArray(r)) records.push(r); else bad++;
+    } catch (e) { bad++; }
+  }
+  const n = (s) => records.filter(r => r.status === s).length;
+  document.getElementById("counts").innerHTML = "";
+  for (const [label, value] of [["Events", records.length], ["OK", n("success")], ["Failed", n("failure") + n("interrupted")],
+                                ["Turns ended", n("turn_end")], ["Unreadable lines skipped", bad]]) {
+    const s = document.createElement("span"); s.textContent = label + ": " + value;
+    document.getElementById("counts").appendChild(s);
+  }
+  document.getElementById("warn").textContent = bad ? bad + " unreadable line(s) were skipped." : "";
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = "";
+  for (const r of records.slice().reverse().slice(0, 500)) {
+    const tr = document.createElement("tr");
+    tr.className = typeof r.status === "string" ? r.status : "unknown";
+    cell(tr, typeof r.ts === "string" ? r.ts.replace("T", " ") : "?");
+    cell(tr, describe(r));
+    const [label, cls] = result(r);
+    cell(tr, label, cls);
+    cell(tr, Number.isInteger(r.duration_ms) ? r.duration_ms + " ms" : "");
+    tbody.appendChild(tr);
+  }
+}
+load();
+setInterval(load, 5000);
+</script>
+</body>
+</html>
