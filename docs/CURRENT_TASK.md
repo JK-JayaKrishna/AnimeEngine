@@ -2,55 +2,49 @@
 
 | Field | Value |
 |---|---|
-| Task ID | **PH0-005** |
-| Title | PH0-004 Acceptance & Documentation Synchronization |
+| Task ID | **PH0-006** |
+| Title | PH0-005 Acceptance & Documentation Synchronization |
 | Phase | Phase 0 – Research, feasibility and architecture |
 | Task type | Documentation-only |
-| Approval status | **Owner-approved.** The specification was issued as "Awaiting Owner Approval"; the owner approved it in chat on 2026-12-05 ("Yes, start PH0-005"). |
-| Implementation status | **Implemented** (2026-12-05) |
+| Approval status | **Owner Approved – Implementation Authorized** (as stated in the PH0-006 brief, received 2026-12-05) |
+| Implementation status | **Implemented** (2026-12-05). At authorisation the brief listed implementation as pending; this field records the state after this update. |
 | Independent review status | **Not yet reviewed** |
 | Owner acceptance status | **Not accepted yet** |
 | Implementer | Claude Code |
 
 ## Objective
 
-Synchronise the accepted PH0-004 status and establish PH0-005 as the current task across the approved project documentation. Preserve all previous task history and approved decisions.
+Record the owner's acceptance of PH0-005 and establish PH0-006 as the current task.
 
 ## Scope included
 
-Modify only these six files:
+Modify only these six files: `README.md`, `docs/ROADMAP.md`, `docs/CURRENT_TASK.md`, `docs/WORK_LOG.md`, `docs/TEST_REPORT.md`, `docs/CHANGELOG.md`.
 
-1. `README.md`: PH0-005 as the current task; PH0-004 kept in the record; keep the ROADMAP task-history link; accurate index description for CURRENT_TASK.md.
-2. `docs/ROADMAP.md`: PH0-004 Owner Accepted; PH0-005 current; Phase 0 In Progress; Gate 0 Not Passed; deliverable statuses unchanged.
-3. `docs/CURRENT_TASK.md`: PH0-005 task card; PH0-001 to PH0-004 in the task history; earlier task details preserved.
-4. `docs/WORK_LOG.md`: PH0-004 completion and owner-acceptance entry; PH0-005 work entry.
-5. `docs/TEST_REPORT.md`: PH0-004 validation evidence (implementer-reported); PH0-005 consistency checks after they are executed.
-6. `docs/CHANGELOG.md`: PH0-004 changes and acceptance; PH0-005 updates.
+Required synchronisation:
+- Record PH0-005 as Owner Accepted, keeping implementation, independent review and owner acceptance as separate statuses.
+- Establish PH0-006 as the current task.
+- Keep Phase 0 In Progress and Gate 0 Not Passed. Preserve D0.1–D0.7 statuses.
+- Preserve PH0-001 through PH0-005 history.
 
 ## Restrictions
 
-- No changes to `docs/DECISIONS.md`, `docs/ARCHITECTURE.md`, `docs/OPEN_ISSUES.md`, `docs/PROJECT_MASTER.md`, `CLAUDE.md` or the original blueprint.
-- No new technical or product decisions. No Python version selection.
-- No software installation, code, experiments or benchmarks.
-- No Git/GitHub actions.
-- No unrelated documentation cleanup.
-- Do not invent approval dates or test results. Keep approval, implementation, independent review and owner acceptance as separate statuses.
-- Do not mark PH0-005 as Owner Accepted because its implementation is complete. Do not mark Phase 0 or Gate 0 complete.
+- Do not modify `.git`. Do not run Git commands. Do not change D-011 or any Git-related documentation.
+- Do not modify `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, `docs/OPEN_ISSUES.md`, `docs/PROJECT_MASTER.md`, `CLAUDE.md` or the original blueprint.
+- Do not select a Python version.
+- No software installation, experiments, benchmarks or production code.
+- No unrelated cleanup or scope expansion.
+- Do not mark PH0-006 Owner Accepted.
 
-## Acceptance criteria (from task brief)
+## Validation required (from task brief)
 
-| # | Criterion | Self-check (not owner acceptance) |
+| # | Check | Where recorded |
 |---|---|---|
-| 1 | PH0-004 recorded as Owner Accepted in the relevant task history | This file; ROADMAP.md |
-| 2 | PH0-005 identified as the current task | This file; README.md; ROADMAP.md |
-| 3 | CURRENT_TASK.md no longer presents PH0-003 as the current task | This file |
-| 4 | Previous task history and relevant task details preserved | "Previous task records" below |
-| 5 | README and ROADMAP agree on the current task | See TEST_REPORT.md (PH0-005 checks) |
-| 6 | WORK_LOG, TEST_REPORT and CHANGELOG record PH0-004 acceptance and PH0-005 work accurately | Those files |
-| 7 | No approved decision changed | DECISIONS.md unchanged (hash check) |
-| 8 | Phase 0 remains In Progress | ROADMAP.md |
-| 9 | Gate 0 remains Not Passed | ROADMAP.md |
-| 10 | Only the six approved files modified | See TEST_REPORT.md (PH0-005 checks) |
+| 1 | Only the six approved files changed | TEST_REPORT.md (PH0-006 checks) |
+| 2 | Internal documentation links valid | TEST_REPORT.md (PH0-006 checks) |
+| 3 | Task status consistent across all six files | TEST_REPORT.md (PH0-006 checks) |
+| 4 | Git-related content and D-011 untouched | TEST_REPORT.md (PH0-006 checks) |
+| 5 | Exact changed-file list and validation evidence | TEST_REPORT.md; completion report |
+| 6 | PH0-006 not marked Owner Accepted | This file |
 
 ## Task history
 
@@ -60,9 +54,63 @@ Modify only these six files:
 | PH0-002 | Environment & Compatibility Audit | Read-only audit | **Owner Accepted** (after technical review; report revised once on review feedback). Recorded 2026-12-05. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
 | PH0-003 | PH0-002 Documentation Synchronization | Documentation | **Owner Accepted** (stated in the PH0-004 brief). Recorded 2026-12-05; the exact acceptance date was not stated. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
 | PH0-004 | Documentation Consistency Correction (including review correction to the README status row) | Documentation | **Owner Accepted** (stated in the PH0-005 brief). Recorded 2026-12-05; the exact acceptance date was not stated. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
-| PH0-005 | PH0-004 Acceptance & Documentation Synchronization | Documentation | **Current task:** owner-approved; implemented; awaiting independent review and owner acceptance | This file |
+| PH0-005 | PH0-004 Acceptance & Documentation Synchronization (including approval-record correction) | Documentation | **Owner Accepted** on 2026-12-05. Implementation: Completed. Independent review: Completed, subject to the documented evidence limitations. Owner acceptance: Accepted. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
+| PH0-006 | PH0-005 Acceptance & Documentation Synchronization | Documentation | **Current task:** owner-approved; implemented; awaiting independent review and owner acceptance | This file |
 
 ## Previous task records (preserved)
+
+<details>
+<summary>PH0-005 task card (preserved as written before PH0-006, with final statuses added)</summary>
+
+| Field | Value |
+|---|---|
+| Task ID | PH0-005 |
+| Title | PH0-004 Acceptance & Documentation Synchronization |
+| Phase | Phase 0 – Research, feasibility and architecture |
+| Task type | Documentation-only |
+| Approval status | Owner-approved on 2026-12-05, before implementation. The specification was issued as "Awaiting Owner Approval". The owner then approved PH0-005 as written, with one clarification: all Git-related statements, the `.git` folder, Git commands and D-011 must remain untouched. |
+| Implementation status | Implemented (2026-12-05) → **Completed** |
+| Independent review status | Not yet reviewed (at the time) → **Completed, subject to the documented evidence limitations** |
+| Owner acceptance status | Not accepted yet (at the time) → **Accepted** on 2026-12-05 |
+| Implementer | Claude Code |
+
+Objective: synchronise the accepted PH0-004 status and establish PH0-005 as the current task across the approved project documentation. Preserve all previous task history and approved decisions.
+
+Scope (six files only):
+1. `README.md`: PH0-005 as the current task; PH0-004 kept in the record; keep the ROADMAP task-history link; accurate index description for CURRENT_TASK.md.
+2. `docs/ROADMAP.md`: PH0-004 Owner Accepted; PH0-005 current; Phase 0 In Progress; Gate 0 Not Passed; deliverable statuses unchanged.
+3. `docs/CURRENT_TASK.md`: PH0-005 task card; PH0-001 to PH0-004 in the task history; earlier task details preserved.
+4. `docs/WORK_LOG.md`: PH0-004 completion and owner-acceptance entry; PH0-005 work entry.
+5. `docs/TEST_REPORT.md`: PH0-004 validation evidence (implementer-reported); PH0-005 consistency checks after they are executed.
+6. `docs/CHANGELOG.md`: PH0-004 changes and acceptance; PH0-005 updates.
+
+Restrictions:
+- No changes to `docs/DECISIONS.md`, `docs/ARCHITECTURE.md`, `docs/OPEN_ISSUES.md`, `docs/PROJECT_MASTER.md`, `CLAUDE.md` or the original blueprint.
+- No new technical or product decisions. No Python version selection.
+- No software installation, code, experiments or benchmarks.
+- No Git/GitHub actions.
+- No unrelated documentation cleanup.
+- Do not invent approval dates or test results. Keep approval, implementation, independent review and owner acceptance as separate statuses.
+- Do not mark PH0-005 as Owner Accepted because its implementation is complete. Do not mark Phase 0 or Gate 0 complete.
+
+Acceptance criteria:
+
+| # | Criterion | Self-check (not owner acceptance) |
+|---|---|---|
+| 1 | PH0-004 recorded as Owner Accepted in the relevant task history | CURRENT_TASK.md; ROADMAP.md |
+| 2 | PH0-005 identified as the current task | CURRENT_TASK.md; README.md; ROADMAP.md (at that time) |
+| 3 | CURRENT_TASK.md no longer presents PH0-003 as the current task | CURRENT_TASK.md |
+| 4 | Previous task history and relevant task details preserved | "Previous task records" |
+| 5 | README and ROADMAP agree on the current task | TEST_REPORT.md (PH0-005 checks) |
+| 6 | WORK_LOG, TEST_REPORT and CHANGELOG record PH0-004 acceptance and PH0-005 work accurately | Those files |
+| 7 | No approved decision changed | DECISIONS.md unchanged (hash check) |
+| 8 | Phase 0 remains In Progress | ROADMAP.md |
+| 9 | Gate 0 remains Not Passed | ROADMAP.md |
+| 10 | Only the six approved files modified | TEST_REPORT.md (PH0-005 checks) |
+
+Follow-up: approval-record correction (CURRENT_TASK.md and WORK_LOG.md only) replaced the short go-ahead quotation with the owner's full approval wording, including the Git clarification.
+
+</details>
 
 <details>
 <summary>PH0-004 task card (summary)</summary>

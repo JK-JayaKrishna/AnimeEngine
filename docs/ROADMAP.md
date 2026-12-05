@@ -11,7 +11,7 @@ Source: Blueprint §8 (roadmap), §9 (testing and quality gates), §13 (Phase 0 
 
 | Phase | Name | Quality gate to exit | Status |
 |---|---|---|---|
-| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (current task: PH0-005; Gate 0 not passed) |
+| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (current task: PH0-006; Gate 0 not passed) |
 | 1 | Image analysis and reference preparation prototype | Gate 1 | Not started |
 | 2 | 3D base mesh and face reconstruction prototype | Gate 2 | Not started |
 | 3 | Full character construction | Gate 3 | Not started |
@@ -64,7 +64,8 @@ Supporting tasks for Phase 0. Accepted tasks do not by themselves complete any D
 | PH0-002 | Environment & Compatibility Audit | Read-only audit | **Owner Accepted** |
 | PH0-003 | PH0-002 Documentation Synchronization | Documentation | **Owner Accepted** |
 | PH0-004 | Documentation Consistency Correction (including review correction to the README status row) | Documentation | **Owner Accepted** |
-| PH0-005 | PH0-004 Acceptance & Documentation Synchronization | Documentation | **Current task:** owner-approved; implemented, awaiting independent review and owner acceptance |
+| PH0-005 | PH0-004 Acceptance & Documentation Synchronization (including approval-record correction) | Documentation | **Owner Accepted** (implementation completed; independent review completed, subject to documented evidence limitations) |
+| PH0-006 | PH0-005 Acceptance & Documentation Synchronization | Documentation | **Current task:** owner-approved; implemented, awaiting independent review and owner acceptance |
 
 Task details and evidence: [CURRENT_TASK.md](CURRENT_TASK.md), [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md).
 

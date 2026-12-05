@@ -4,9 +4,36 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-006 – PH0-005 Acceptance & Documentation Synchronization
+
+- **Approval:** PH0-006 brief issued as "Owner Approved – Implementation Authorized" (received 2026-12-05). Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md. Git-related content, `.git`, Git commands and D-011 must remain untouched.
+- **Implementation (2026-12-05):**
+  - `README.md`: "Current task" row now names PH0-006 and says PH0-001 to PH0-005 are Owner Accepted.
+  - `docs/ROADMAP.md`: PH0-005 now Owner Accepted (implementation completed; independent review completed, subject to documented evidence limitations). PH0-006 added as the current task. Phase 0 status row names PH0-006. Phase 0 still In progress, Gate 0 still Not passed, D0.1–D0.7 unchanged.
+  - `docs/CURRENT_TASK.md`: PH0-006 task card with separate approval, implementation, review and acceptance statuses. PH0-005 recorded as Owner Accepted in the task history. The PH0-005 card is preserved under "Previous task records" with its final statuses added. The PH0-004, PH0-003 and PH0-001 cards are kept.
+  - `docs/WORK_LOG.md`: this entry and the PH0-005 acceptance entry below.
+  - `docs/TEST_REPORT.md`: PH0-005 status update and PH0-006 checks.
+  - `docs/CHANGELOG.md`: PH0-006 entry.
+- **Status note:** the brief listed PH0-006 implementation as "pending" at authorisation. After this update it is recorded as implemented.
+- **Review status:** not yet independently reviewed. **Owner acceptance:** not accepted.
+
+---
+
+## 2026-12-05 – PH0-005 owner acceptance recorded
+
+- The owner explicitly accepted **PH0-005** on 2026-12-05 (stated in the PH0-006 brief).
+- Recorded statuses:
+  - Implementation: **Completed**.
+  - Independent review: **Completed, subject to the documented evidence limitations**. These include: PH0-004 and PH0-005 check results are implementer-reported; the P5 check produced false positives that were reviewed by hand; independent reviewers' own check outputs are not recorded in this repository.
+  - Owner acceptance: **Accepted**.
+- PH0-005 included the approval-record correction (CURRENT_TASK.md and WORK_LOG.md).
+- The PH0-005 entry below still reads "not yet independently reviewed / not accepted". It is kept unchanged as history; this entry supersedes its status.
+
+---
+
 ## 2026-12-05 – PH0-005 – PH0-004 Acceptance & Documentation Synchronization
 
-- **Approval:** the specification was issued as "Awaiting Owner Approval". Claude Code did not start until the owner approved it in chat on 2026-12-05 ("Yes, start PH0-005"). Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.
+- **Approval:** the specification was issued as "Awaiting Owner Approval". Claude Code did not start until the owner approved it on 2026-12-05. The owner approved PH0-005 as written, with one clarification: all Git-related statements, the `.git` folder, Git commands and D-011 must remain untouched. (Approval record corrected on 2026-12-05 on owner instruction; the earlier wording quoted only the short go-ahead message sent in the Claude Code session and omitted the clarification.) Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.
 - **Implementation (2026-12-05):**
   - `README.md`: "Current task" row now names PH0-005 and says PH0-001 to PH0-004 are Owner Accepted. ROADMAP task-history link kept; no direct CURRENT_TASK link added to the status row. Documentation-index description for CURRENT_TASK.md updated to "Current task record…".
   - `docs/ROADMAP.md`: PH0-004 now Owner Accepted; PH0-005 added as the current task; Phase 0 status row names PH0-005. Phase 0 still In progress, Gate 0 still Not passed, D0.1–D0.7 statuses unchanged.
