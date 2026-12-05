@@ -248,7 +248,7 @@ Command: `python -I validate_ph0006.py "D:\Anime App"` (temporary read-only scri
 | Q5 | PH0-005 statuses kept separate (implementation / independent review / owner acceptance) | Yes | **PASS** | |
 | Q6 | README says PH0-001 to PH0-005 Owner Accepted | Yes | **PASS** | |
 | Q7 | PH0-005 acceptance recorded in WORK_LOG, CHANGELOG, TEST_REPORT | Yes | **PASS** | |
-| Q8 | PH0-006 not marked Owner Accepted in any of the six files | Yes | **FAIL → reviewed, false positive** | Single hit TEST_REPORT.md:232: "Status update (recorded in PH0-006): PH0-005 **Owner Accepted**…". It refers to PH0-005. CURRENT_TASK shows PH0-006 "Not accepted yet". |
+| Q8 | PH0-006 not marked Owner Accepted in any of the six files | Yes | **FAIL → reviewed, false positives** | First run (before this table was written): 1 hit, TEST_REPORT.md:232, the PH0-005 status update "(recorded in PH0-006): PH0-005 **Owner Accepted**…", which refers to PH0-005. Final re-run (after this table was written): 2 hits, `['TEST_REPORT:232', 'TEST_REPORT:251']`. Line 251 is this Q8 row itself, whose notes quote the line-232 text and so match the search pattern. Both hits were reproduced by re-running the same script on the unchanged files during independent-review correction (2026-12-05). Raw output retained in Claude Code's session scratch folder as `ph0006_q8_rerun_before_fix.txt` (outside the project). Neither hit marks PH0-006 as accepted; CURRENT_TASK shows PH0-006 "Not accepted yet". |
 | Q9 | CURRENT_TASK has separate approval / implementation / review / acceptance fields | Yes | **PASS** | |
 | Q10 | Earlier task cards preserved (PH0-005, PH0-004, PH0-003, PH0-001) | Yes | **PASS** | |
 | Q11 | Phase 0 In progress; Gate 0 Not passed | Yes | **PASS** | |
