@@ -44,7 +44,31 @@ SENSITIVE = re.compile(
     r"|credential|secret|token|password",
     re.IGNORECASE,
 )
-SAFE_PROGRAM = re.compile(r"^[A-Za-z][A-Za-z0-9_.\-]{0,59}$")
+# Program names that may be recorded. Anything else is recorded only as a
+# placeholder, so no command text, argument or value can reach the log
+# (fix after independent review: any word that "looked like" a name was accepted).
+KNOWN_PROGRAMS = (
+    # Python, Blender and media tools
+    "python", "py", "pip", "blender", "ffmpeg", "ffprobe", "colmap", "nvidia-smi",
+    # Shells and common command-line tools
+    "cmd", "powershell", "pwsh", "bash", "sh", "where", "where.exe",
+    "ls", "dir", "cat", "type", "grep", "find", "findstr", "sed", "awk", "head", "tail",
+    "wc", "sort", "uniq", "cut", "echo", "sleep", "cd", "mkdir", "rm", "cp", "mv",
+    "touch", "file", "stat", "du", "df", "tee", "xargs", "exit",
+    # PowerShell cmdlets
+    "Get-Content", "Set-Content", "Add-Content", "Clear-Content", "Get-ChildItem",
+    "Get-Item", "Get-ItemProperty", "Get-FileHash", "Test-Path", "Resolve-Path",
+    "Join-Path", "Split-Path", "Copy-Item", "Move-Item", "Remove-Item", "New-Item",
+    "Rename-Item", "Select-String", "Select-Object", "Where-Object", "ForEach-Object",
+    "Measure-Object", "Sort-Object", "Group-Object", "Format-Table", "Format-List",
+    "Out-File", "Out-String", "Write-Output", "Write-Host", "Get-Command", "Get-Process",
+    "Stop-Process", "Start-Process", "Get-CimInstance", "Start-Sleep",
+    "Test-NetConnection", "Get-NetTCPConnection", "Set-Location", "Get-Location",
+    "Get-Date", "ConvertFrom-Json", "ConvertTo-Json", "Compare-Object", "Tee-Object",
+)
+_KNOWN = {name.lower(): name for name in KNOWN_PROGRAMS}
+COMPLEX = "<complex command>"     # first word is not a plain program word
+UNLISTED = "<unlisted program>"   # a plain word, but not in KNOWN_PROGRAMS
 EXIT_LINE = re.compile(r"^\s*Exit code (-?\d+)")
 
 
@@ -77,27 +101,32 @@ def safe_path(raw, project_dir):
 
 
 def program_name(command):
-    """First word of a shell command, as a bare program name; nothing else."""
+    """Name of the program a shell command starts with - only if it is in
+    KNOWN_PROGRAMS. Otherwise a fixed placeholder. Never any command text."""
     if not isinstance(command, str):
         return None
     text = command.strip()
-    if text.startswith("&"):
-        text = text[1:].strip()
     if not text:
         return None
-    if text[0] in "\"'":
-        quote = text[0]
-        end = text.find(quote, 1)
-        first = text[1:end] if end > 0 else text[1:]
+    if text.startswith("&"):                 # PowerShell call operator
+        text = text[1:].lstrip()
+        if not text:
+            return COMPLEX
+    if text[0] in "\"'":                     # quoted first word, e.g. "C:\...\blender.exe"
+        end = text.find(text[0], 1)
+        if end < 0:
+            return COMPLEX
+        first = text[1:end]
     else:
-        first = re.split(r"[\s;|&()]", text, maxsplit=1)[0]
-        # A variable assignment or quoted value is not a program name
-        # (fix after live test: '$l="D:\Anime ...' was logged as 'Anime').
-        if first.startswith("$") or any(c in first for c in "=\"'`"):
-            return "<complex command>"
+        first = re.split(r"[\s;|&(){}\[\],<>]", text, maxsplit=1)[0]
+    # Variables, assignments and stray quotes are never program names.
+    if not first or first.startswith("$") or any(c in first for c in "=\"'`"):
+        return COMPLEX
     base = re.split(r"[\\/]", first)[-1]
-    base = re.sub(r"\.(exe|cmd|bat|ps1)$", "", base, flags=re.IGNORECASE)
-    return base if SAFE_PROGRAM.match(base) else "<complex command>"
+    base = re.sub(r"\.(exe|cmd|bat|com)$", "", base, flags=re.IGNORECASE)
+    # Exact, case-insensitive match against the fixed list. The value written
+    # to the log always comes from KNOWN_PROGRAMS, never from the command.
+    return _KNOWN.get(base.lower(), UNLISTED)
 
 
 def as_int(value):

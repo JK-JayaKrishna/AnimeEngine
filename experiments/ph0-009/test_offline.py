@@ -52,6 +52,42 @@ CASES = [
     ("wrong types", {"hook_event_name": "PostToolUse", "tool_name": 5, "tool_input": "notadict", "duration_ms": "fast"}),
     ("unknown event", {"hook_event_name": "SomethingElse", "tool_name": "Read"}),
 ]
+B, Q = "\\", '"'
+# Command-prefix edge cases added after independent review (expected program value).
+PROGRAM_CASES = [
+    ("quoted secret alone", Q + SECRET + Q, "<unlisted program>"),
+    ("quoted secret piped", Q + SECRET + Q + " | Out-File x.txt", "<unlisted program>"),
+    ("single-quoted secret", "'" + SECRET + "'", "<unlisted program>"),
+    ("single-quoted secret with spaces", "'my " + SECRET + " value' | Set-Content x", "<unlisted program>"),
+    ("call operator quoted secret exe", "& " + Q + "C:" + B + "x" + B + SECRET + ".exe" + Q + " a", "<unlisted program>"),
+    ("call operator secret folder, known exe", "& '" + "C:" + B + SECRET + B + "python.exe' -V", "python"),
+    ("unquoted secret first word", SECRET + " --flag", "<unlisted program>"),
+    ("unquoted secret exe path", "C:" + B + "tools" + B + SECRET + ".exe arg", "<unlisted program>"),
+    ("relative secret script", "." + B + SECRET + ".ps1", "<unlisted program>"),
+    ("forward-slash secret script", "./" + SECRET + ".sh", "<unlisted program>"),
+    ("env prefix (bash)", "TOKEN=" + SECRET + " python x.py", "<complex command>"),
+    ("powershell env assignment", "$env:TOKEN=" + Q + SECRET + Q + "; python x.py", "<complex command>"),
+    ("backtick in first word", "`" + SECRET, "<complex command>"),
+    ("unclosed quote", Q + SECRET, "<complex command>"),
+    ("call operator only", "&", "<complex command>"),
+    ("starts with parenthesis", "(Get-Item " + SECRET + ").Length", "<complex command>"),
+    ("starts with brace", "{ " + SECRET + " }", "<complex command>"),
+    ("starts with semicolon", "; " + SECRET, "<complex command>"),
+    ("starts with pipe", "| " + SECRET, "<complex command>"),
+    ("leading newline and spaces", "\n   python -V " + SECRET, "python"),
+    ("known program, secret arguments", "python -c " + Q + "print('" + SECRET + "')" + Q, "python"),
+    ("upper-case exe", "PYTHON.EXE -V", "python"),
+    ("cmdlet canonical case", "get-content " + SECRET + ".txt", "Get-Content"),
+    ("cmd /c secret", "cmd /c " + SECRET, "cmd"),
+    ("lookalike name (Cyrillic o)", "pythоn -V", "<unlisted program>"),
+    ("very long first word", "a" * 5000 + SECRET, "<unlisted program>"),
+    ("secret-like plain word", "MySecretToken123", "<unlisted program>"),
+    ("whitespace only", "   ", None),
+    ("non-string command", 12345, None),
+]
+CASES += [("prog: " + name, {"hook_event_name": "PostToolUse", "tool_name": "PowerShell", "cwd": PROJECT,
+           "tool_input": {"command": cmd}}) for name, cmd, _ in PROGRAM_CASES]
+
 RAW_CASES = [
     ("malformed JSON", b"{not json " + SECRET.encode()),
     ("empty input", b""),
@@ -117,6 +153,19 @@ def main():
     check("unknown event -> 'unknown_event'", by["unknown event"]["event"] == "unknown_event")
     for name in ("malformed JSON", "empty input", "JSON array", "invalid UTF-8"):
         check(f"{name} -> hook_input_error record", by[name]["event"] == "hook_input_error")
+    wrong = [(n, by["prog: " + n]["program"], exp) for n, _, exp in PROGRAM_CASES if by["prog: " + n]["program"] != exp]
+    check(f"{len(PROGRAM_CASES)} command-prefix edge cases give the expected program value", not wrong)
+    for item in wrong:
+        print("      mismatch:", item)
+    sys.path.insert(0, HERE)
+    import activity_log_hook as hook
+    allowed = set(hook.KNOWN_PROGRAMS) | {hook.COMPLEX, hook.UNLISTED, None}
+    stray = sorted({r["program"] for r in records} - allowed, key=str)
+    check("every logged program value is from the fixed list or a placeholder", not stray)
+    if stray:
+        print("      stray values:", stray)
+    check("no lookalike or long first word copied into the log",
+          "pythоn" not in text and "aaaaaaaaaa" not in text and "MySecretToken123" not in text)
     check("no hook_errors.log written", not os.path.exists(os.path.join(TEST_DIR, "hook_errors.log")))
 
     times = sorted(r[2] for r in results)
