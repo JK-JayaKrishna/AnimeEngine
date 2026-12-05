@@ -311,3 +311,44 @@ Command: `python -I validate_ph0007_rc.py "D:/Anime App"` (temporary read-only s
 | R16 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after this correction: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; 13 files before and after |
 
 **Summary:** 17 of 18 script checks passed, plus R16 (hash comparison) passed. The one failure (R8a) is the same hand-reviewed false positive.
+
+**Status update (recorded in PH0-010):** PH0-007 is Owner Accepted. Implementation completed; independent review approved after the correction. The results above are implementer-reported; the reviewer's own check outputs are not recorded here.
+
+---
+
+### PH0-008 – Research task (no validation checks in this repository)
+
+PH0-008 (Development Visibility & Live Monitoring Requirements) was research only. No software was tested, no benchmarks were run, and no project files were changed. Its evidence is the research report and its official source links, delivered in the Claude Code conversation and summarised in [WORK_LOG.md](WORK_LOG.md). There are no PH0-008 test results to record. **Status (recorded in PH0-010):** research completed; independent review approved; Owner Accepted on 2026-12-05.
+
+---
+
+### PH0-010 – Documentation consistency checks (2026-12-05)
+
+**Type:** documentation checks only. No software tests. **Evidence source:** executed and reported by Claude Code (the implementer); not yet independently verified.
+
+Command: `python -I validate_ph0010.py "D:/Anime App"` (temporary read-only script in Claude Code's session scratch folder, outside the project). File hashes exclude the `.git` folder; no Git commands were run.
+
+**Run history:** first run 16 of 17. V11 had one hit at TEST_REPORT.md line 321, the PH0-007 status update, which names PH0-010 only as the place where the update was recorded. It was reviewed by hand as a false positive. The V11 pattern was then changed to ignore the phrase "recorded in PH0-010", and the re-run gave 17 of 17. The script was run again after this table was written (see the summary).
+
+| # | Check | Executed | Result | Output / notes |
+|---|---|---|---|---|
+| V1 | Internal links and anchors resolve | Yes | **PASS** | 64 links, 0 broken |
+| V2 | Every current-task marker names PH0-010 (README row, ROADMAP Phase 0 row, CURRENT_TASK card, one "Current task" row per history table) | Yes | **PASS** | All five markers = PH0-010 |
+| V3 | ROADMAP history: PH0-001 to PH0-008 Owner Accepted | Yes | **PASS** | PH0-009 Proposed; PH0-010 current |
+| V4 | CURRENT_TASK history: PH0-001 to PH0-008 Owner Accepted | Yes | **PASS** | Same |
+| V5 | PH0-007 separate statuses: Owner Approved / Completed / review Approved / Accepted | Yes | **PASS** | |
+| V6 | PH0-008 separate statuses (research Completed, review Approved, Accepted) and date 2026-12-05 | Yes | **PASS** | CURRENT_TASK and ROADMAP rows |
+| V7 | README: PH0-001 to PH0-008 Owner Accepted; PH0-009 Proposed only | Yes | **PASS** | |
+| V8 | PH0-007 and PH0-008 acceptance recorded in WORK_LOG, CHANGELOG, TEST_REPORT | Yes | **PASS** | |
+| V9 | PH0-009 Proposed, not started, not authorised; not marked started or accepted anywhere | Yes | **PASS** | |
+| V10 | PH0-010 card: Owner Approved / Completed (2026-12-05) / Not yet reviewed / Not accepted yet | Yes | **PASS** | |
+| V11 | PH0-010 not marked Owner Accepted | Yes | **PASS** (after pattern change; see run history) | |
+| V12 | PH0-008 records do not claim a monitoring application was implemented | Yes | **PASS** | ROADMAP, WORK_LOG, CURRENT_TASK state that none was implemented |
+| V13 | Earlier task cards preserved (PH0-008, PH0-007, PH0-006, PH0-005, PH0-004, PH0-003, PH0-001) | Yes | **PASS** | |
+| V14 | Phase 0 In progress; Gate 0 Not passed | Yes | **PASS** | |
+| V15 | D0.1–D0.7 still Not started | Yes | **PASS** | 7 rows |
+| V16 | README "Version control" row unchanged | Yes | **PASS** | Exact string match |
+| V17 | WORK_LOG preserved, newest first (PH0-010, PH0-008, PH0-007 acceptance, PH0-007 correction…) | Yes | **PASS** | 19 entries |
+| V18 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; unchanged = blueprint, CLAUDE.md, ARCHITECTURE.md, DECISIONS.md, OPEN_ISSUES.md, PROJECT_MASTER.md, requirements/README.md; 13 files before and after |
+
+**Summary:** 17 of 17 script checks passed on the final run, and V18 (hash comparison) passed. One false positive in the first run was reviewed by hand and handled by a disclosed pattern change.

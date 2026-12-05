@@ -11,7 +11,7 @@ Source: Blueprint §8 (roadmap), §9 (testing and quality gates), §13 (Phase 0 
 
 | Phase | Name | Quality gate to exit | Status |
 |---|---|---|---|
-| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (current task: PH0-007; Gate 0 not passed) |
+| 0 | Research, feasibility and architecture | Gate 0 | **In progress** (current task: PH0-010; Gate 0 not passed) |
 | 1 | Image analysis and reference preparation prototype | Gate 1 | Not started |
 | 2 | 3D base mesh and face reconstruction prototype | Gate 2 | Not started |
 | 3 | Full character construction | Gate 3 | Not started |
@@ -66,7 +66,10 @@ Supporting tasks for Phase 0. Accepted tasks do not by themselves complete any D
 | PH0-004 | Documentation Consistency Correction (including review correction to the README status row) | Documentation | **Owner Accepted** |
 | PH0-005 | PH0-004 Acceptance & Documentation Synchronization (including approval-record correction) | Documentation | **Owner Accepted** (implementation completed; independent review completed, subject to documented evidence limitations) |
 | PH0-006 | PH0-005 Acceptance & Documentation Synchronization (including independent-review correction to the Q8 notes) | Documentation | **Owner Accepted** on 2026-12-05 (implementation completed; independent review completed) |
-| PH0-007 | PH0-006 Acceptance Synchronization | Documentation | **Current task:** owner-approved; implementation completed 2026-12-05; independent review: Changes Required (correction applied); owner acceptance: not accepted yet |
+| PH0-007 | PH0-006 Acceptance Synchronization (including independent-review correction to the status records) | Documentation | **Owner Accepted** (implementation completed 2026-12-05; independent review approved after correction) |
+| PH0-008 | Development Visibility & Live Monitoring Requirements | Research only | **Owner Accepted** on 2026-12-05 (research completed; independent review approved; no monitoring application implemented) |
+| PH0-009 | Development Activity Log Feasibility Experiment | Experiment | **Proposed** – not started, not authorised |
+| PH0-010 | PH0-007 & PH0-008 Acceptance Synchronization | Documentation | **Current task:** owner-approved; implementation completed 2026-12-05; independent review: not yet reviewed; owner acceptance: not accepted yet |
 
 Task details and evidence: [CURRENT_TASK.md](CURRENT_TASK.md), [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md).
 

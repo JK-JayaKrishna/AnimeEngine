@@ -4,6 +4,51 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-010 – PH0-007 & PH0-008 Acceptance Synchronization
+
+- **Approval:** task brief issued by the owner on 2026-12-05. Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.
+- **Edits (2026-12-05):**
+  - `README.md`: "Current task" row names PH0-010; PH0-001 to PH0-008 Owner Accepted; PH0-009 Proposed only.
+  - `docs/ROADMAP.md`: Phase 0 row names PH0-010. Task history: PH0-007 and PH0-008 Owner Accepted; PH0-009 added as Proposed (not started, not authorised); PH0-010 current. Phase 0 still In progress, Gate 0 still Not passed, D0.1–D0.7 unchanged.
+  - `docs/CURRENT_TASK.md`: PH0-010 task card. PH0-007 card preserved with final statuses; PH0-008 card added. Task history updated. "Next task" names PH0-009 as Proposed only.
+  - `docs/WORK_LOG.md`: this entry and the PH0-008 and PH0-007-acceptance entries below.
+  - `docs/TEST_REPORT.md`: PH0-007 status update, PH0-008 note and PH0-010 checks.
+  - `docs/CHANGELOG.md`: PH0-010 entry.
+- **Status:** implementation completed 2026-12-05. **Independent review:** not yet reviewed. **Owner acceptance:** not accepted.
+
+---
+
+## 2026-12-05 – PH0-008 – Development Visibility & Live Monitoring Requirements (Owner Accepted)
+
+Recorded in PH0-010. PH0-008 was a research task. **No monitoring application, dashboard, hook configuration or telemetry was implemented or enabled, and no project files were changed during PH0-008.** The full report was delivered in the Claude Code conversation and is not stored in this repository; this entry summarises the accepted findings.
+
+- **Approval:** brief "Owner Approved – Ready for Research" (2026-12-05).
+- **Research:** completed 2026-12-05. Sources: official Claude Code documentation (hooks reference, `.claude` directory, data usage, desktop, monitoring pages on code.claude.com) and Python documentation (`http.server`, `logging.handlers`). The docs.blender.org pages returned HTTP 403, so Blender facts came from the installed Blender 5.3.0 (`--help` and a read-only list of event handlers).
+- **Independent review:** first review returned **Changes Required** (hook fields, transcript format, environment differences, telemetry verification, estimate labels, source references, PH0-009 proposal). The report was corrected; review then **Approved**.
+- **Owner acceptance:** **Accepted** on 2026-12-05.
+- **Accepted findings:**
+  - Development monitoring (Claude's work now) and runtime monitoring (the future engine) are kept separate.
+  - Claude Desktop's built-in views (verbose transcript, diff view, terminal, task list, notifications) should be used first.
+  - Candidate for future local monitoring: Claude Code hooks (PostToolUse, PostToolUseFailure, Stop) writing a local activity log, plus a local viewer page. Documented: PostToolUse receives `tool_input` and `tool_response`; PostToolUseFailure receives `error` and `is_interrupt`.
+  - Logs must use an allow-list (time, event, tool name, file path, program name, success/failure, exit-code line, duration) so that file contents and secrets are not logged.
+  - A shared dashboard is a candidate only, not approved architecture.
+- **Limitations recorded:**
+  - Hooks were not configured or run on this PC. Telemetry console output was not verified in Claude Desktop.
+  - Session transcripts are documented as plaintext JSONL under `~/.claude/projects/`, but no stable schema is published.
+  - Hooks run with full user permissions and need workspace trust. SSH, WSL and cloud sessions differ from local sessions.
+  - All CPU, RAM and speed figures in the report are estimates; no benchmarks were run.
+- **Proposed next experiment:** PH0-009 – Development Activity Log Feasibility Experiment. **Proposed only; not started; not authorised.** Pending owner decisions listed in the report include: allowing project-local hooks, accepting workspace trust, the log location and retention period, and the age limit for Desktop transcripts.
+
+---
+
+## 2026-12-05 – PH0-007 owner acceptance recorded
+
+- Recorded in PH0-010. **PH0-007** statuses: approval **Owner Approved**; implementation **Completed** (2026-12-05); independent review **Approved** (after the Changes Required finding was corrected); owner acceptance **Accepted**.
+- The exact acceptance date was not stated in the PH0-010 brief; the PH0-008 brief (2026-12-05) states that PH0-007 was Owner Accepted on 2026-12-05.
+- The PH0-007 entries below still show the earlier statuses. They are kept unchanged as history; this entry supersedes their status.
+
+---
+
 ## 2026-12-05 – PH0-007 – Independent review correction
 
 - **Review finding:** status-reporting inconsistency. PH0-007 implementation was recorded as "Not started – not marked implemented" although the documentation edits had already been performed.
