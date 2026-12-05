@@ -1,6 +1,9 @@
 # PH0-009 – Development Activity Log Feasibility Experiment – Report
 
-**Status:** experiment executed 2026-12-05. **Not marked complete.** Independent review: not yet reviewed. Owner acceptance: not accepted.
+**Status:** experiment executed 2026-12-05. **Not marked complete.** Independent review: first review returned Changes Required (program-name privacy defect); the code correction passed ChatGPT's static code review; this report revision awaits review. Owner acceptance: not accepted.
+
+**Important:** the corrected script (section 6.3) has been tested **offline only**. It has **not** been tested with live hooks. Hooks are disabled.
+
 Phase 0 feasibility experiment only. Not production code. Prepared by Claude Code (implementer); all results below are implementer-reported.
 
 ---
@@ -23,14 +26,15 @@ All inside `D:\Anime App\experiments\ph0-009\` unless stated. None of the six pr
 
 | File | Purpose |
 |---|---|
-| `activity_log_hook.py` | Hook script (allow-list logger). Modified once after testing: program-name fix (section 6). |
+| `activity_log_hook.py` | Hook script (allow-list logger). Modified twice after the live run: first fix after live testing (section 6.2), then the `KNOWN_PROGRAMS` fixed-list correction after independent review (section 6.3). **The live run used the original version.** |
 | `viewer.html` | Read-only viewer page |
-| `test_offline.py` | Offline tests (synthetic payloads; no hooks) |
+| `test_offline.py` | Offline tests (synthetic payloads; no hooks). Extended twice: one case after the live run, 29 command-prefix edge cases and two program-value checks after independent review. |
 | `measure_resources.py` | Resource measurement (time, CPU, peak memory) |
-| `logs/activity.jsonl` | Live activity log from the hook-enabled period (31 lines, includes one deliberate malformed line) |
-| `sample_activity_log.jsonl` | Copy of the live log for review (already allow-listed; see notes in section 6) |
-| `evidence/T6_offline_test_output.txt` | First offline test run (25/25) |
-| `evidence/T6_offline_test_output_after_fix.txt` | Offline test run after the fix (26/26) |
+| `logs/activity.jsonl` | Live activity log from the hook-enabled period (31 lines, includes one deliberate malformed line). **Original evidence, kept unchanged; contains one privacy-defect line (section 6.4).** |
+| `sample_activity_log.jsonl` | Unchanged copy of the live log. **Same defect line (section 6.4).** |
+| `evidence/T6_offline_test_output.txt` | First offline test run, original script (25/25) |
+| `evidence/T6_offline_test_output_after_fix.txt` | Offline test run after the first fix (26/26) |
+| `evidence/T6_offline_test_output_review_fix.txt` | Offline test run after the `KNOWN_PROGRAMS` correction (29/29, 49 inputs) – **latest result** |
 | `evidence/T7_resource_measurements.txt` | Resource measurements |
 | `evidence/T8_viewer_screenshot.jpg` | Viewer screenshot |
 | `evidence/T9_file_comparison.txt` | Before/after file comparison |
@@ -77,8 +81,8 @@ No hook behaved differently from the documentation.
 | T2 | Successful Read, Write, Edit, Grep, command logged | Yes | **PASS** | `logs/activity.jsonl` lines for Write/Edit `privacy_test.txt`, Grep, PowerShell `Get-Content` |
 | T3 | Failed command logged as failure with exit code | Yes | **PASS** | `PostToolUseFailure`, PowerShell, program `exit`, `exit_code` 3, 131 ms |
 | T4 | Turn end logged | Yes | **PASS** | `Stop`, `turn_end` at 21:32:52 (turn ended deliberately; a background timer resumed the session) |
-| T5 | Privacy: fake secret in file content, edit text and command text not logged; `.env` path hidden | Yes | **PASS, with one defect found** | `grep -c FAKE_SECRET` on the live log = 0; `.env` write logged as `<sensitive path hidden>`. Defect: see section 6 |
-| T6 | Missing/malformed data handled safely | Yes | **PASS** | Offline: 25/25 (19 inputs: malformed JSON, empty input, JSON array, invalid UTF-8, missing fields, wrong types, unknown event – all exit 0, safe records, no `hook_errors.log`). Live: a deliberate non-JSON line was appended to the log; the viewer skipped and counted it ("Unreadable lines skipped: 1"); later hook lines were still written correctly |
+| T5 | Privacy: fake secret in file content, edit text and command text not logged; `.env` path hidden | Yes (live, original script) | **Defect found – see section 6** | Live: `grep -c FAKE_SECRET` on the live log = 0 and the `.env` write was logged as `<sensitive path hidden>`, but one live line recorded a value fragment (`Anime`) as a program name, and the review probes showed the original rule leaked in 7 of 8 cases. Corrected script: offline 29/29 (section 6.3); **not re-tested live** |
+| T6 | Missing/malformed data handled safely | Yes | **PASS** | Offline (original script): 25/25 over 19 inputs (malformed JSON, empty input, JSON array, invalid UTF-8, missing fields, wrong types, unknown event – all exit 0, safe records, no `hook_errors.log`). Latest offline run (corrected script): 29/29 over 49 inputs, `evidence/T6_offline_test_output_review_fix.txt`. Live: a deliberate non-JSON line was appended to the log; the viewer skipped and counted it ("Unreadable lines skipped: 1"); later hook lines were still written correctly |
 | T7 | Resource usage | Yes | **Measured** | Section 7 |
 | T8 | Viewer displays events | Yes | **PASS** | `evidence/T8_viewer_screenshot.jpg`: 17 events, failure in red with "exit code 3", sensitive path hidden, 1 unreadable line skipped. After the server was stopped the viewer showed "Could not read the log (Failed to fetch). The log file itself is not affected." and the log hash was unchanged by the viewer (viewer is read-only) |
 | T9 | Removal stops logging; only expected files changed | Yes | **PASS** | Settings and `launch.json` deleted, `.claude` folder removed; log stayed at 31 lines through later Read, PowerShell and Bash calls; port 8765 closed (no listener); `evidence/T9_file_comparison.txt`: six documents, blueprint, CLAUDE.md and other docs unchanged; all changes inside `experiments/ph0-009/` |
@@ -87,11 +91,56 @@ Commands used (exact): `C:\Python315\python.exe -I test_offline.py`; `C:\Python3
 
 ## 6. Privacy validation
 
-- **Allow-list enforced:** every record has exactly `ts, event, tool, path, program, status, exit_code, duration_ms` (offline check over 20 inputs; all 31 live lines inspected).
+- **Allow-list enforced:** every record has exactly `ts, event, tool, path, program, status, exit_code, duration_ms` (latest offline check over 49 inputs with the corrected script; all 31 live lines from the original script inspected).
 - **Not logged (verified):** file contents, Write content, Edit old/new text, tool output, error text after the exit-code line, Claude's final message text, the fake secret (0 occurrences in live and test logs), the Windows user folder name.
 - **Paths:** shown relative to the project; outside paths become `<outside project>`; `.env`, `.git`, key files and names containing secret/token/password/credential become `<sensitive path hidden>`.
-- **Defect found in live testing:** a PowerShell command beginning with a variable assignment, `$l="D:\Anime App\…"`, was logged with program name `Anime` (one live line, kept unchanged in the log as evidence). A value written after a backslash in an assignment could have leaked the same way. **Fix:** a first word that starts with `$` or contains `=`, a quote or a backtick is now logged as `<complex command>`. Verified **offline only** (26/26, including this exact case); the hooks were already disabled, so the fix was **not** re-tested live.
-- **Remaining privacy notes:** tool names and project-relative file paths are logged by design. App (MCP) tool names are logged. Claude Code's own session transcript still holds everything in plaintext (documented); this log does not reduce that.
+
+### 6.1 Original privacy defect (program-name rule)
+
+The original `program_name()` recorded the first word of a shell command if it merely *looked like* a name (a letter followed by letters, digits, `_`, `.` or `-`). Any first word that passed this pattern was copied into the log, whatever it was.
+
+- **Live run (21:33:57):** a PowerShell command beginning `$l="D:\Anime App\…"` was logged with program name `Anime`, a fragment of a variable's value.
+- **Independent-review probes (2026-12-05):** eight commands built around the fake value `FAKE_SECRET_PH0009` were passed directly to the original function (no hooks, no log written). **7 of 8 leaked the fake value as the program name:**
+
+| # | Probe command | Original result |
+|---|---|---|
+| 1 | `"FAKE_SECRET_PH0009"` | `FAKE_SECRET_PH0009` (leak) |
+| 2 | `"FAKE_SECRET_PH0009" \| Out-File x` | `FAKE_SECRET_PH0009` (leak) |
+| 3 | `'FAKE_SECRET_PH0009'` | `FAKE_SECRET_PH0009` (leak) |
+| 4 | `& "C:\x\FAKE_SECRET_PH0009.exe" a` | `FAKE_SECRET_PH0009` (leak) |
+| 5 | `FAKE_SECRET_PH0009 --flag` | `FAKE_SECRET_PH0009` (leak) |
+| 6 | `C:\tools\FAKE_SECRET_PH0009.exe` | `FAKE_SECRET_PH0009` (leak) |
+| 7 | `.\FAKE_SECRET_PH0009.ps1` | `FAKE_SECRET_PH0009` (leak) |
+| 8 | `cmd /c FAKE_SECRET_PH0009` | `cmd` (no leak) |
+
+The fake value did not appear in the live log only because no live command happened to start with it. The live `grep` result (0 occurrences) therefore did **not** prove the rule was safe.
+
+### 6.2 First fix (after the live run) – insufficient
+
+A first word starting with `$` or containing `=`, a quote or a backtick was logged as `<complex command>`. This blocked the `Anime` case (offline 26/26) but **not** the quoted, unquoted and path cases in 6.1, because the leaked value was still accepted as a "name".
+
+### 6.3 Correction: `KNOWN_PROGRAMS` fixed list (passed static code review)
+
+- `activity_log_hook.py` now contains a fixed list, `KNOWN_PROGRAMS` (about 80 names: Python, Blender, FFmpeg, COLMAP and NVIDIA tools; common shell tools; common PowerShell cmdlets such as `Get-Content`).
+- The script takes the first word (or the text inside a leading quote), keeps the last part of any path and removes `.exe`, `.cmd`, `.bat` or `.com`. It then looks the result up in the list, ignoring upper/lower case.
+- **The value written to the log is always taken from the list, never from the command** (for example `PYTHON.EXE` → `python`, `get-content` → `Get-Content`).
+- A word not in the list → `<unlisted program>`. A variable, assignment, quote, backtick, unclosed quote, or a first character such as `(`, `{`, `;` or `|` → `<complex command>`. Arguments are never examined for logging.
+- The allow-list of fields, path handling, failure/exit-code handling and all other behaviour are unchanged.
+
+**Latest offline result: 29/29 checks passed over 49 inputs** (`C:\Python315\python.exe -I experiments\ph0-009\test_offline.py`; output in `evidence/T6_offline_test_output_review_fix.txt`). The new checks cover 29 command-prefix edge cases (all eight probes above, plus env prefixes, `$env:` assignments, backticks, unclosed quotes, leading `(`, `{`, `;`, `|`, newlines, known programs with secret arguments, case variants, a Cyrillic lookalike name, a 5,000-character word and non-text input) and confirm that every logged program value comes from the list or is a placeholder.
+
+**The corrected version has not been tested with live hooks.** Hooks were disabled before the correction and remain disabled.
+
+### 6.4 Original evidence and its privacy implications
+
+- `logs/activity.jsonl` and `sample_activity_log.jsonl` were produced by the **original** script. They are kept unchanged as evidence; nothing was overwritten or deleted.
+- Line 31 of both files records `"program": "Anime"`, a fragment of a command's variable value (part of the project folder name). No other program value in the live log came from a value: the others are `python`, `Get-Content`, `Add-Content`, `Copy-Item`, `Start-Sleep`, `Test-NetConnection`, `exit`, `grep`, `sleep` and one `<complex command>`.
+- The fake value `FAKE_SECRET_PH0009` does not appear in either file (0 occurrences).
+- **Implication:** these files show what the original rule could leak. They must not be treated as examples of the corrected output, and should not be shared outside the project without that note. Whether to keep, label or replace them is an owner decision.
+
+### 6.5 Remaining privacy notes
+
+- Tool names and project-relative file paths are logged by design. App (MCP) tool names are logged. Claude Code's own session transcript still holds everything in plaintext (documented); this log does not reduce that.
 
 ## 7. Resource measurements (measured on this PC, 2026-12-05)
 
@@ -109,7 +158,9 @@ Notes: CPU time on Windows is counted in ~15.6 ms steps, so CPU figures are coar
 ## 8. Limitations and unresolved issues
 
 1. The tool call that created the settings file was not logged; logging began on the next call. The call that deleted the file was logged (last line, 21:33:57).
-2. Program-name fix verified offline only (section 6).
+2. The corrected program-name rule (`KNOWN_PROGRAMS`, section 6.3) is verified offline only (29/29); **it has not been tested with live hooks.** All live results in section 5 come from the original script.
+   - Programs not in `KNOWN_PROGRAMS` appear only as `<unlisted program>`; the list must be maintained by hand. In chained commands (`a; b`, `a | b`) only the first program is recorded.
+   - The original live log and sample (section 6.4) contain one leaked value fragment and are kept unchanged as evidence.
 3. Not tested: log rotation at 1 MB; many simultaneous hooks (file lock not stress-tested); cancelling a running tool (documented not to fire PostToolUseFailure); subagent tool calls; FileChanged; SSH, WSL and cloud sessions.
 4. Records carry no session identifier (not in the allow-list), so events from two sessions open at once would be mixed together.
 5. While enabled, the hooks log **every** Claude session in `D:\Anime App`, not only the experiment.
@@ -121,7 +172,7 @@ Notes: CPU time on Windows is counted in ~15.6 ms steps, so CPU figures are coar
 
 ## 9. Feasibility conclusion
 
-**Feasible, with the limitations above (Experimental, not production).** On this PC, official Claude Code hooks in a local Desktop session reliably produced a local, allow-listed record of successful tool use, failed tool use (with exit code) and turn ends; a read-only local page displayed it in plain language; malformed data was handled safely; each hook run cost about 65 ms and 15 MB, briefly. Live testing found one privacy defect in the script's program-name rule, which has been fixed and re-tested offline only.
+**Feasible, with the limitations above (Experimental, not production).** On this PC, official Claude Code hooks in a local Desktop session reliably produced a local, allow-listed record of successful tool use, failed tool use (with exit code) and turn ends; a read-only local page displayed it in plain language; malformed data was handled safely; each hook run cost about 65 ms and 15 MB, briefly. Live testing and the independent review found a privacy defect in the original program-name rule (one live leak; 7 of 8 review probes leaked). It was corrected with the `KNOWN_PROGRAMS` fixed list, which passed static code review and 29/29 offline checks but **has not been tested with live hooks**. Feasibility of a privacy-safe live log therefore still depends on a live re-test of the corrected script.
 
 ## 10. Proposed documentation updates (not applied – need an approved task)
 
@@ -129,8 +180,8 @@ Notes: CPU time on Windows is counted in ~15.6 ms steps, so CPU figures are coar
 - **WORK_LOG.md:** PH0-009 entry summarising sections 4, 5, 6, 8 and 9 of this report, including the temporary settings period (enabled ~21:31, removed 21:33:57).
 - **TEST_REPORT.md:** PH0-009 table T1–T9 with evidence paths under `experiments/ph0-009/evidence/`.
 - **CHANGELOG.md:** new folder `experiments/ph0-009/`; temporary `.claude/settings.local.json` and `.claude/launch.json` created and removed.
-- **OPEN_ISSUES.md (proposal):** new issues for (a) program-name fix verified offline only, (b) untested rotation and concurrency, (c) whether hooks should be enabled permanently and at which level, (d) mixed sessions without a session identifier.
+- **OPEN_ISSUES.md (proposal):** new issues for (a) corrected program-name rule verified offline only, and the original live evidence containing one leaked fragment, (b) untested rotation and concurrency, (c) whether hooks should be enabled permanently and at which level, (d) mixed sessions without a session identifier.
 
 ## 11. Recommended next step
 
-Independent review of this report and evidence. After that, an owner decision on whether to keep development activity logging at all and, if so, a separately approved task to: re-test the fixed script live, test log rotation and concurrent events, decide the retention period, and synchronise the documentation (PH0-009 and PH0-010 together).
+Independent review of this report and evidence. After that, an owner decision on whether to keep development activity logging at all and, if so, a separately approved task to: re-test the corrected (`KNOWN_PROGRAMS`) script live, decide what to do with the original live evidence (section 6.4), test log rotation and concurrent events, decide the retention period, and synchronise the documentation (PH0-009 and PH0-010 together).
