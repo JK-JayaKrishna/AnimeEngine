@@ -1,0 +1,24 @@
+{"ts": "2026-12-05T21:31:25+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "python", "status": "success", "exit_code": null, "duration_ms": 3205}
+{"ts": "2026-12-05T21:31:29+05:30", "event": "PostToolUse", "tool": "Read", "path": "README.md", "program": null, "status": "success", "exit_code": null, "duration_ms": 24}
+{"ts": "2026-12-05T21:31:34+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Start-Sleep", "status": "success", "exit_code": null, "duration_ms": 2175}
+{"ts": "2026-12-05T21:31:40+05:30", "event": "PostToolUse", "tool": "mcp__ccd_turn__update_plan", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 7}
+{"ts": "2026-12-05T21:31:44+05:30", "event": "PostToolUse", "tool": "Write", "path": "experiments/ph0-009/evidence/test_files/privacy_test.txt", "program": null, "status": "success", "exit_code": null, "duration_ms": 74}
+{"ts": "2026-12-05T21:31:45+05:30", "event": "PostToolUse", "tool": "Edit", "path": "experiments/ph0-009/evidence/test_files/privacy_test.txt", "program": null, "status": "success", "exit_code": null, "duration_ms": 83}
+{"ts": "2026-12-05T21:31:45+05:30", "event": "PostToolUse", "tool": "Write", "path": "<sensitive path hidden>", "program": null, "status": "success", "exit_code": null, "duration_ms": 61}
+{"ts": "2026-12-05T21:31:45+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Get-Content", "status": "success", "exit_code": null, "duration_ms": 139}
+{"ts": "2026-12-05T21:31:45+05:30", "event": "PostToolUse", "tool": "Grep", "path": "experiments/ph0-009/evidence/test_files", "program": null, "status": "success", "exit_code": null, "duration_ms": 67}
+{"ts": "2026-12-05T21:31:47+05:30", "event": "PostToolUseFailure", "tool": "PowerShell", "path": null, "program": "exit", "status": "failure", "exit_code": 3, "duration_ms": 131}
+{"ts": "2026-12-05T21:31:52+05:30", "event": "PostToolUse", "tool": "Bash", "path": null, "program": "sleep", "status": "success", "exit_code": null, "duration_ms": 2398}
+{"ts": "2026-12-05T21:32:08+05:30", "event": "PostToolUse", "tool": "mcp__ccd_turn__update_plan", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 5}
+{"ts": "2026-12-05T21:32:22+05:30", "event": "PostToolUse", "tool": "Write", "path": "experiments/ph0-009/measure_resources.py", "program": null, "status": "success", "exit_code": null, "duration_ms": 74}
+{"ts": "2026-12-05T21:32:25+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "python", "status": "success", "exit_code": null, "duration_ms": 2533}
+THIS IS NOT JSON - PH0-009 T6 deliberate malformed line
+{"ts": "2026-12-05T21:32:31+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Add-Content", "status": "success", "exit_code": null, "duration_ms": 137}
+{"ts": "2026-12-05T21:32:31+05:30", "event": "PostToolUse", "tool": "Write", "path": ".claude/launch.json", "program": null, "status": "success", "exit_code": null, "duration_ms": 63}
+{"ts": "2026-12-05T21:32:32+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__preview_start", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 822}
+{"ts": "2026-12-05T21:32:34+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__navigate", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 581}
+{"ts": "2026-12-05T21:32:37+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__computer", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 185}
+{"ts": "2026-12-05T21:32:37+05:30", "event": "PostToolUse", "tool": "mcp__Claude_Browser__get_page_text", "path": null, "program": null, "status": "success", "exit_code": null, "duration_ms": 13}
+{"ts": "2026-12-05T21:32:45+05:30", "event": "PostToolUse", "tool": "PowerShell", "path": null, "program": "Copy-Item", "status": "success", "exit_code": null, "duration_ms": 129}
+{"ts": "2026-12-05T21:32:49+05:30", "event": "PostToolUse", "tool": "Bash", "path": null, "program": "sleep", "status": "success", "exit_code": null, "duration_ms": 23}
+{"ts": "2026-12-05T21:32:52+05:30", "event": "Stop", "tool": null, "path": null, "program": null, "status": "turn_end", "exit_code": null, "duration_ms": null}
