@@ -4,6 +4,22 @@ Dated record of work sessions. Newest entry first.
 
 ---
 
+## 2026-12-05 – PH0-007 – Independent review correction
+
+- **Review finding:** status-reporting inconsistency. PH0-007 implementation was recorded as "Not started – not marked implemented" although the documentation edits had already been performed.
+- **Corrected PH0-007 statuses:** approval **Owner Approved**; implementation **Completed (2026-12-05)**; independent review **Changes Required**; owner acceptance **Not accepted yet**.
+- **Files changed (same six files only):**
+  - `README.md`: "Current task" row shows the corrected PH0-007 statuses.
+  - `docs/ROADMAP.md`: PH0-007 history row shows the corrected statuses.
+  - `docs/CURRENT_TASK.md`: PH0-007 card fields corrected; "Independent review correction" section added; superseded scope and criterion wording annotated (not deleted); task-history row corrected.
+  - `docs/WORK_LOG.md`: this entry.
+  - `docs/TEST_REPORT.md`: re-run results for the review correction.
+  - `docs/CHANGELOG.md`: review-correction entry.
+- The PH0-007 entry below still reads "not marked implemented". It is kept unchanged as history; this entry supersedes its status.
+- **Owner acceptance:** not accepted.
+
+---
+
 ## 2026-12-05 – PH0-007 – PH0-006 Acceptance Synchronization
 
 - **Brief:** PH0-007 task brief issued by the owner on 2026-12-05. It has no separate approval-status line; Claude Code treated it as the owner's instruction to carry out the listed documentation updates. Documentation-only. Allowed files: README.md, ROADMAP.md, CURRENT_TASK.md, WORK_LOG.md, TEST_REPORT.md, CHANGELOG.md.

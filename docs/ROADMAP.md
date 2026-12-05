@@ -66,7 +66,7 @@ Supporting tasks for Phase 0. Accepted tasks do not by themselves complete any D
 | PH0-004 | Documentation Consistency Correction (including review correction to the README status row) | Documentation | **Owner Accepted** |
 | PH0-005 | PH0-004 Acceptance & Documentation Synchronization (including approval-record correction) | Documentation | **Owner Accepted** (implementation completed; independent review completed, subject to documented evidence limitations) |
 | PH0-006 | PH0-005 Acceptance & Documentation Synchronization (including independent-review correction to the Q8 notes) | Documentation | **Owner Accepted** on 2026-12-05 (implementation completed; independent review completed) |
-| PH0-007 | PH0-006 Acceptance Synchronization | Documentation | **Current task:** not marked implemented; awaiting independent review and owner acceptance |
+| PH0-007 | PH0-006 Acceptance Synchronization | Documentation | **Current task:** owner-approved; implementation completed 2026-12-05; independent review: Changes Required (correction applied); owner acceptance: not accepted yet |
 
 Task details and evidence: [CURRENT_TASK.md](CURRENT_TASK.md), [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md).
 

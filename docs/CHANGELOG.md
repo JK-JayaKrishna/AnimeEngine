@@ -4,6 +4,16 @@ Record of created and changed project files. Newest first. There is no software 
 
 ---
 
+## [Unreleased] – 2026-12-05 – PH0-007 independent review correction
+
+### Changed
+- `README.md`, `docs/ROADMAP.md`, `docs/CURRENT_TASK.md`: PH0-007 statuses corrected to Owner Approved; implementation Completed (2026-12-05); independent review Changes Required; owner acceptance Not accepted yet. The earlier "Not started – not marked implemented" wording was removed from the current-status fields.
+- `docs/WORK_LOG.md`: review-correction entry.
+- `docs/TEST_REPORT.md`: re-run check results.
+- `docs/CHANGELOG.md`: this entry.
+
+---
+
 ## [Unreleased] – 2026-12-05 – PH0-007 PH0-006 acceptance synchronisation
 
 ### Changed

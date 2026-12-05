@@ -290,3 +290,24 @@ Command: `python -I validate_ph0007.py "D:\Anime App"` (temporary read-only scri
 | R16 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; unchanged = blueprint, CLAUDE.md, ARCHITECTURE.md, DECISIONS.md, OPEN_ISSUES.md, PROJECT_MASTER.md, requirements/README.md; 13 files before and after |
 
 **Summary:** 15 of 16 checks passed. The one failure (R8) was reviewed by hand: one false positive, no real conflict.
+
+**Note (added by the independent-review correction):** R8 above checked that PH0-007 was "not marked implemented". The review found that this hid completed work. R8 is superseded by R8a–R8d below. The results above are kept as history.
+
+#### PH0-007 independent review correction – re-run (2026-12-05)
+
+**Evidence source:** executed and reported by Claude Code (the implementer); not yet independently verified.
+
+Command: `python -I validate_ph0007_rc.py "D:/Anime App"` (temporary read-only script in Claude Code's session scratch folder, outside the project). It is the PH0-007 script with R8 replaced by R8a–R8d and R14 updated for the new WORK_LOG entry. File hashes exclude the `.git` folder; no Git commands were run.
+
+| # | Check | Executed | Result | Output / notes |
+|---|---|---|---|---|
+| R1–R7 | Same as the PH0-007 table above | Yes | **PASS** | 58 links, 0 broken; all five current-task markers name PH0-007; PH0-001 to PH0-006 Owner Accepted |
+| R8a | PH0-007 not marked Owner Accepted in any of the six files | Yes | **FAIL → reviewed, false positive** | Same single hit as R8 above: TEST_REPORT.md line 263, the PH0-006 status update. The acceptance on that line belongs to PH0-006. |
+| R8b | PH0-007 card: Owner Approved; implementation Completed (2026-12-05); independent review Changes Required; owner acceptance Not accepted yet | Yes | **PASS** | |
+| R8c | README, ROADMAP and CURRENT_TASK history rows show the same four statuses | Yes | **PASS** | |
+| R8d | No current-status field describes PH0-007 implementation as not started | Yes | **PASS** | README row, ROADMAP row, CURRENT_TASK history row and card checked. The first run passed only because the card quoted the old wording in a correction note; the note was reworded, the check was made strict, and it passed on re-run. |
+| R9–R13, R15 | Same as the PH0-007 table above | Yes | **PASS** | Phase 0 In progress; Gate 0 Not passed; D0.1–D0.7 Not started (7 rows); README "Version control" row unchanged |
+| R14 | WORK_LOG history preserved, newest first (review-correction entry, then PH0-007 entry, then PH0-006 acceptance entry) | Yes | **PASS** | 16 entries. The first run failed because the rebuilt script had been read with the wrong text encoding; the script was rebuilt as UTF-8 and re-run. No project file was affected. |
+| R16 | Only the six allowed files changed | Yes | **PASS** | `Get-FileHash` before vs after this correction: changed = README.md, CHANGELOG.md, CURRENT_TASK.md, ROADMAP.md, TEST_REPORT.md, WORK_LOG.md; 13 files before and after |
+
+**Summary:** 17 of 18 script checks passed, plus R16 (hash comparison) passed. The one failure (R8a) is the same hand-reviewed false positive.

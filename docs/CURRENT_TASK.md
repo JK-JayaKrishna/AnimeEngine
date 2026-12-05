@@ -6,9 +6,9 @@
 | Title | PH0-006 Acceptance Synchronization |
 | Phase | Phase 0 – Research, feasibility and architecture |
 | Task type | Documentation-only |
-| Approval status | Task brief issued by the owner on 2026-12-05. The brief has no separate approval-status line; Claude Code treated it as the owner's instruction to carry out the documentation updates it lists. |
-| Implementation status | **Not started – not marked implemented** (as the PH0-007 brief directs). The edits that record PH0-006 acceptance and create this card were made on 2026-12-05; they are not counted as completed implementation until reviewed. |
-| Independent review status | **Not yet reviewed** |
+| Approval status | **Owner Approved** (task brief issued 2026-12-05; approval status confirmed in the PH0-007 independent-review correction brief, 2026-12-05) |
+| Implementation status | **Completed** (2026-12-05). Corrected on review: an earlier version of this field did not record the documentation edits already performed (see "Independent review correction" below). |
+| Independent review status | **Changes Required** (status-reporting inconsistency: the completed documentation edits were not recorded as implemented). Correction applied 2026-12-05; not yet re-reviewed. |
 | Owner acceptance status | **Not accepted yet** |
 | Implementer | Claude Code |
 
@@ -22,7 +22,7 @@ Modify only these six files: `README.md`, `docs/ROADMAP.md`, `docs/CURRENT_TASK.
 
 Required updates:
 - Record PH0-006 as Owner Accepted, with the owner acceptance date 2026-12-05.
-- Identify PH0-007 as the current task, with implementation not yet started.
+- Identify PH0-007 as the current task, with implementation not yet started. *(Superseded by the independent-review correction: the implementation is recorded as Completed on 2026-12-05.)*
 - Update roadmap, work log, test report and changelog consistently, following their existing formats.
 - Keep implementation completion, independent review and owner acceptance as separate statuses.
 
@@ -41,12 +41,16 @@ Required updates:
 | # | Criterion | Where to check (self-check, not owner acceptance) |
 |---|---|---|
 | 1 | PH0-006 recorded as Owner Accepted in all relevant allowed documents | README, ROADMAP, this file, WORK_LOG, TEST_REPORT, CHANGELOG |
-| 2 | PH0-007 identified as the current task; not marked implemented or accepted | This file; README; ROADMAP |
+| 2 | PH0-007 identified as the current task; not marked implemented or accepted *(after the review correction: not marked accepted; implementation recorded as Completed)* | This file; README; ROADMAP |
 | 3 | Phase 0 remains In Progress | ROADMAP.md |
 | 4 | Gate 0 remains Not Passed | ROADMAP.md |
 | 5 | D0.1–D0.7 remain Not Started | ROADMAP.md |
 | 6 | No excluded files modified | TEST_REPORT.md (PH0-007 checks) |
 | 7 | References and status statements internally consistent | TEST_REPORT.md (PH0-007 checks) |
+
+## Independent review correction (2026-12-05)
+
+The independent review found a status-reporting inconsistency: PH0-007 implementation was described as "Not started" although the documentation edits had already been performed. Required statuses, now recorded: approval **Owner Approved**; implementation **Completed (2026-12-05)**; independent review **Changes Required**; owner acceptance **Not accepted yet**. Same six files only; all restrictions above still apply.
 
 ## Task history
 
@@ -58,7 +62,7 @@ Required updates:
 | PH0-004 | Documentation Consistency Correction (including review correction to the README status row) | Documentation | **Owner Accepted** (stated in the PH0-005 brief). Recorded 2026-12-05; the exact acceptance date was not stated. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
 | PH0-005 | PH0-004 Acceptance & Documentation Synchronization (including approval-record correction) | Documentation | **Owner Accepted** on 2026-12-05. Implementation: Completed. Independent review: Completed, subject to the documented evidence limitations. Owner acceptance: Accepted. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
 | PH0-006 | PH0-005 Acceptance & Documentation Synchronization (including independent-review correction to the Q8 notes) | Documentation | **Owner Accepted** on 2026-12-05. Implementation: Completed. Independent review: Completed (the independent documentation review verified the corrected Q8 evidence notes). Owner acceptance: Accepted. | [WORK_LOG.md](WORK_LOG.md), [TEST_REPORT.md](TEST_REPORT.md) |
-| PH0-007 | PH0-006 Acceptance Synchronization | Documentation | **Current task:** not marked implemented; awaiting independent review and owner acceptance | This file |
+| PH0-007 | PH0-006 Acceptance Synchronization | Documentation | **Current task:** owner-approved; implementation completed 2026-12-05; independent review: Changes Required (correction applied); owner acceptance: not accepted yet | This file |
 
 ## Previous task records (preserved)
 
