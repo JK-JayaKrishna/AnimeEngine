@@ -122,9 +122,16 @@ A first word starting with `$` or containing `=`, a quote or a backtick was logg
 ### 6.3 Correction: `KNOWN_PROGRAMS` fixed list (passed static code review)
 
 - `activity_log_hook.py` now contains a fixed list, `KNOWN_PROGRAMS` (about 80 names: Python, Blender, FFmpeg, COLMAP and NVIDIA tools; common shell tools; common PowerShell cmdlets such as `Get-Content`).
-- The script takes the first word (or the text inside a leading quote), keeps the last part of any path and removes `.exe`, `.cmd`, `.bat` or `.com`. It then looks the result up in the list, ignoring upper/lower case.
-- **The value written to the log is always taken from the list, never from the command** (for example `PYTHON.EXE` → `python`, `get-content` → `Get-Content`).
-- A word not in the list → `<unlisted program>`. A variable, assignment, quote, backtick, unclosed quote, or a first character such as `(`, `{`, `;` or `|` → `<complex command>`. Arguments are never examined for logging.
+- How the first word is found:
+  - A leading PowerShell call operator `&` is skipped. A command that is only `&` → `<complex command>`.
+  - **Quoted first word:** if the command starts with `"` or `'`, the text up to the matching closing quote is taken as the first word and checked like any other word (below). Quotes therefore do **not** automatically give `<complex command>`.
+  - **Unclosed quote:** if there is no matching closing quote → `<complex command>`.
+  - Otherwise the first word ends at the first space or at one of `; | & ( ) { } [ ] , < >`. If the command starts with one of these characters, the first word is empty → `<complex command>`.
+- **Variables and assignment prefixes:** if the first word starts with `$` (for example `$x=…`, `$env:TOKEN=…`) or contains `=` (for example `TOKEN=… python`), a quote character or a backtick → `<complex command>`.
+- Otherwise the script keeps the last part of any path, removes `.exe`, `.cmd`, `.bat` or `.com`, and looks the result up in the list, ignoring upper/lower case:
+  - **In the list** → the list's own (canonical) name is logged. Examples: `& "C:\Program Files\…\blender.exe" --version` → `blender`; `& 'C:\FAKE_SECRET_PH0009\python.exe' -V` → `python` (folder name not logged); `PYTHON.EXE -V` → `python`; `get-content x.txt` → `Get-Content`.
+  - **Not in the list** → `<unlisted program>`. Examples: `"FAKE_SECRET_PH0009"`, `'FAKE_SECRET_PH0009'`, `& "C:\x\FAKE_SECRET_PH0009.exe" a`, `FAKE_SECRET_PH0009 --flag`.
+- **The value written to the log is always taken from the list or is a fixed placeholder, never from the command.** Arguments are never examined for logging.
 - The allow-list of fields, path handling, failure/exit-code handling and all other behaviour are unchanged.
 
 **Latest offline result: 29/29 checks passed over 49 inputs** (`C:\Python315\python.exe -I experiments\ph0-009\test_offline.py`; output in `evidence/T6_offline_test_output_review_fix.txt`). The new checks cover 29 command-prefix edge cases (all eight probes above, plus env prefixes, `$env:` assignments, backticks, unclosed quotes, leading `(`, `{`, `;`, `|`, newlines, known programs with secret arguments, case variants, a Cyrillic lookalike name, a 5,000-character word and non-text input) and confirm that every logged program value comes from the list or is a placeholder.
